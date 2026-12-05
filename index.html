@@ -1,0 +1,2017 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vitrines des grandes villes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Comment évoluent les commerces des grandes villes françaises, et où ouvrir le sien : une étude de marché sur données publiques (SIRENE de l'INSEE, 2000-2026).">
+<style>
+/* Polices hébergées avec la page (aucun appel à Google Fonts) */
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(fonts/literata-latin-opsz-normal.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<style>
+/* Une rue commerçante : bandeau rayé en haut, couleur par famille de commerces, Clermont en bleu. */
+:root {
+  --bg: #f1f2ef; --surface: #ffffff; --fg: #1c1f23; --muted: #5b6168; --rule: #d4d7d3;
+  --clf: #2f45c4; --autres: #9ca2a9; --hausse: #23805a; --baisse: #b8413a;
+  --store-a: #2f45c4; --store-b: #dfe4fb;
+  --f-alim: #3d8b4f; --f-equip: #7a55c2; --f-sante: #13939f; --f-resto: #d9582f; --f-perso: #c93d7a; --f-marchand: #b8892a; --f-hors: #808891;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --menu: 15.5rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161a; --surface: #1c1f24; --fg: #e8eaed; --muted: #a1a8b0; --rule: #32373e;
+    --clf: #8c9cff; --autres: #6b737c; --hausse: #5cc18f; --baisse: #f07b72;
+    --store-a: #4a5fe0; --store-b: #c9d0f5;
+    --f-alim: #6cc07e; --f-equip: #a98af0; --f-sante: #4cc5cf; --f-resto: #f08a63; --f-perso: #ef78ab; --f-marchand: #e0b75a; --f-hors: #9aa1a9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161a; --surface: #1c1f24; --fg: #e8eaed; --muted: #a1a8b0; --rule: #32373e;
+  --clf: #8c9cff; --autres: #6b737c; --hausse: #5cc18f; --baisse: #f07b72;
+  --store-a: #4a5fe0; --store-b: #c9d0f5;
+  --f-alim: #6cc07e; --f-equip: #a98af0; --f-sante: #4cc5cf; --f-resto: #f08a63; --f-perso: #ef78ab; --f-marchand: #e0b75a; --f-hors: #9aa1a9;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.65 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.08; margin: 0; }
+h1 { font-weight: 900; font-stretch: 125%; font-size: clamp(2.5rem, 7vw, 4.6rem); letter-spacing: -0.015em; }
+h2 { font-weight: 800; font-stretch: 125%; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+h3 { font-weight: 700; font-stretch: 112%; font-size: 1.15rem; margin-top: 2.25rem; }
+p { margin: 0.9rem 0 0; }
+a { color: var(--clf); }
+:focus-visible { outline: 2px solid var(--clf); outline-offset: 2px; }
+.col { max-width: 46rem; }
+.eyebrow { font-family: var(--f-display); font-stretch: 112%; font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0; }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.chapo { font-size: 1.2rem; line-height: 1.55; margin-top: 1.1rem; max-width: 46rem; }
+.store {
+  height: 54px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  background: repeating-linear-gradient(90deg, var(--store-a) 0 34px, var(--store-b) 34px 68px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 37px no-repeat, radial-gradient(circle 17px at 17px 37px, #000 98%, #0000) 0 0 / 34px 100%;
+  mask: linear-gradient(#000 0 0) top / 100% 37px no-repeat, radial-gradient(circle 17px at 17px 37px, #000 98%, #0000) 0 0 / 34px 100%;
+}
+
+/* Mise en page avec menu latéral (tiroir sur mobile) */
+.app { display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); gap: 2.5rem; max-width: 84rem; margin-inline: auto; }
+main { min-width: 0; padding-bottom: 2rem; }
+aside.menu { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; max-height: 100vh; overflow-y: auto; padding-block: 1.5rem 2rem; }
+.menu .marque { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 1.15rem; line-height: 1.1; text-decoration: none; color: var(--fg); display: block; margin-bottom: 1rem; }
+.menu details { border-top: 1px solid var(--rule); }
+.menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 0.2rem; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 0.95rem; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary .pastille { width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; }
+.menu summary::after { content: ""; margin-left: auto; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .2s ease; }
+.menu details[open] summary::after { transform: rotate(45deg); }
+.menu ul { list-style: none; margin: 0 0 0.7rem; padding: 0 0 0 1.25rem; border-left: 2px solid var(--rule); margin-left: 0.3rem; }
+.menu li { margin: 0; }
+.menu ul a { display: block; padding: 0.28rem 0.6rem; font-family: var(--f-display); font-size: 0.88rem; color: var(--muted); text-decoration: none; border-radius: 4px; margin-left: -0.5rem; }
+.menu ul a:hover { color: var(--fg); background: var(--surface); }
+.menu ul a.actif { color: var(--fg); background: var(--surface); font-weight: 700; box-shadow: inset 3px 0 0 var(--clf); }
+.menu .bas { border-top: 1px solid var(--rule); padding-top: 0.8rem; font-size: 0.8rem; color: var(--muted); font-family: var(--f-display); }
+.barre-mobile { display: none; }
+.voile { display: none; }
+@media (max-width: 1000px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .barre-mobile {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: var(--bg); border-bottom: 1px solid var(--rule); padding: 0.6rem 0;
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+  .barre-mobile b { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; }
+  aside.menu {
+    position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(19rem, 85vw); max-height: none; background: var(--bg);
+    padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1.1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) max(1.1rem, env(safe-area-inset-left, 0px));
+    transform: translateX(-105%); transition: transform .25s ease; box-shadow: 0 0 40px rgb(0 0 0 / .25);
+  }
+  body.menu-ouvert aside.menu { transform: none; }
+  body.menu-ouvert .voile { display: block; position: fixed; inset: 0; z-index: 35; background: rgb(0 0 0 / .35); }
+}
+button.ouvrir { font: 700 0.9rem var(--f-display); color: var(--fg); background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; }
+
+/* Sections et graphiques */
+header.une { padding-block: 2rem 0.5rem; }
+section.bloc { padding-top: 2.75rem; }
+.partie { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 3px solid var(--fg); }
+.partie > .eyebrow { margin-bottom: 0.35rem; }
+figure { margin: 1.25rem 0 0; }
+.graph { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1rem 0.75rem; overflow-x: auto; }
+.graph svg { display: block; max-width: none; }
+figcaption.lecture { margin-top: 0.75rem; font-size: 0.98rem; line-height: 1.55; padding-left: 0.9rem; border-left: 3px solid var(--clf); max-width: 46rem; }
+figcaption.lecture strong { font-family: var(--f-display); font-stretch: 112%; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; margin-bottom: 0.15rem; }
+figcaption.lecture b { font-family: var(--f-display); font-weight: 700; }
+.legende-grille { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; font-family: var(--f-display); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; max-width: 46rem; }
+.legende-grille .titre { flex-basis: 100%; color: var(--fg); font-weight: 700; font-size: 0.88rem; }
+.legende-grille .echelle { display: grid; grid-template-columns: repeat(3, auto); width: min(17rem, 100%); }
+.legende-grille .barre-c { grid-column: 1 / -1; height: 12px; border-radius: 3px; border: 1px solid var(--rule); }
+.legende-grille .echelle span:nth-child(3) { text-align: center; } .legende-grille .echelle span:nth-child(4) { text-align: right; }
+.legende-grille .ex { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legende-grille .ex b { display: inline-grid; place-items: center; min-width: 2.2rem; height: 1.4rem; border-radius: 3px; font-family: var(--f-display); font-size: 0.78rem; color: var(--fg); }
+.legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-family: var(--f-display); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
+.legende i { display: inline-block; width: 0.8rem; height: 0.8rem; vertical-align: -0.1rem; margin-right: 0.35rem; border-radius: 2px; }
+.controles { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.75rem; font-family: var(--f-display); font-size: 0.9rem; }
+.duo { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+.duo > div { min-width: 0; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); padding: 0.35rem 0.5rem; max-width: 100%; border-radius: 4px; }
+.chip { font-family: var(--f-display); font-stretch: 112%; font-weight: 500; font-size: 0.86rem; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
+.chip:hover { border-color: var(--clf); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip .pastille { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.02rem; }
+.metriques { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+
+/* Tuiles de chiffres clés */
+.constats { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 1.5rem; }
+@media (min-width: 680px) { .constats { grid-template-columns: repeat(3, 1fr); } }
+.constat { background: var(--surface); padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.constat b { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.constat b.h { color: var(--hausse); } .constat b.b { color: var(--baisse); } .constat b.c { color: var(--clf); }
+.constat span { font-size: 0.93rem; line-height: 1.4; color: var(--muted); }
+
+/* Cartouches (termes marketing) */
+.cartouche { border: 1px solid var(--rule); border-left: 4px solid var(--f-marchand); background: var(--surface); padding: 0.7rem 0.9rem; margin: 1rem 0 1.25rem; max-width: 46rem; font-size: 0.93rem; line-height: 1.5; }
+.cartouche b { display: block; font-family: var(--f-display); font-stretch: 112%; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--f-marchand); margin-bottom: 0.2rem; }
+
+/* Panneau interactif « Ma ville » */
+.panneau { background: var(--surface); border: 1px solid var(--rule); margin-top: 1.25rem; }
+.barre { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; padding: 1rem 1.1rem; border-bottom: 1px solid var(--rule); font-family: var(--f-display); font-size: 0.9rem; }
+.barre label { color: var(--muted); }
+.temps { display: flex; align-items: center; gap: 0.7rem; flex: 1 1 18rem; min-width: 0; }
+.temps input[type=range] { flex: 1; min-width: 0; accent-color: var(--clf); }
+.annee { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+button.jouer { font: 700 0.9rem var(--f-display); color: var(--bg); background: var(--clf); border: 0; border-radius: 999px; padding: 0.45rem 0.95rem; cursor: pointer; white-space: nowrap; }
+.familles { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.resume { padding: 0.9rem 1.1rem 0; font-size: 1rem; }
+.resume b { font-family: var(--f-display); font-stretch: 112%; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.75rem; padding: 1rem 1.1rem 1.2rem; }
+.carte {
+  position: relative; text-align: left; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 1.15rem 0.85rem 0.8rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; overflow: hidden;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.carte::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(90deg, var(--fam) 0 12px, transparent 12px 24px); }
+.carte:hover { transform: translateY(-2px); border-color: var(--fam); }
+.carte .nom { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 0.92rem; line-height: 1.2; min-height: 2.2em; }
+.carte .val { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fam); }
+.carte .val small { font-size: 0.75rem; font-weight: 500; font-stretch: 100%; color: var(--muted); margin-left: 0.2rem; }
+.carte .un { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+.jauge { position: relative; height: 18px; margin-top: 0.35rem; }
+.jauge .piste { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--rule); }
+.jauge .med { position: absolute; top: 3px; width: 2px; height: 12px; background: var(--muted); }
+.jauge .moi { position: absolute; top: 4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--fam); box-shadow: 0 0 0 2px var(--bg); transition: left .4s ease; }
+.carte .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; font-family: var(--f-data); font-size: 0.74rem; color: var(--muted); }
+.carte .pied span { white-space: nowrap; }
+.pied .h { color: var(--hausse); } .pied .b { color: var(--baisse); }
+.legende-cartes { padding: 0 1.1rem 1rem; font-size: 0.85rem; color: var(--muted); font-family: var(--f-display); }
+
+/* Tableaux */
+.dico-wrap { overflow-x: auto; }
+table.dico { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 38rem; }
+table.dico th, table.dico td { text-align: left; padding: 0.5rem 0.5rem; border-top: 1px solid var(--rule); vertical-align: top; }
+table.dico td:first-child { min-width: 11rem; }
+table.dico th { font-family: var(--f-display); font-stretch: 112%; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; user-select: none; line-height: 1.25; }
+table.dico th[aria-sort="ascending"]::after { content: " ▲"; }
+table.dico th[aria-sort="descending"]::after { content: " ▼"; }
+table.dico td.n { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.clf td { font-weight: 700; color: var(--clf); }
+.pastille-f { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px; margin-right: 0.45rem; vertical-align: 0.02rem; }
+.recherche { font: inherit; font-family: var(--f-display); color: var(--fg); background: var(--bg); border: 1px solid var(--rule); padding: 0.4rem 0.6rem; border-radius: 4px; width: min(20rem, 100%); }
+.tableau { overflow-x: auto; max-width: 46rem; }
+
+/* Tendances : grille de couleurs */
+.tag { font-family: var(--f-display); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.1rem 0.4rem; border: 1px solid currentColor; white-space: nowrap; }
+.tag.a { color: var(--hausse); } .tag.s { color: #c9a54a; } .tag.i { color: var(--baisse); }
+.verdicts { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.97rem; line-height: 1.45; }
+.verdicts th, .verdicts td { text-align: left; vertical-align: top; padding: 0.6rem 0.5rem; border-top: 1px solid var(--rule); }
+.verdicts th { font-family: var(--f-display); font-stretch: 112%; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
+
+/* Villes jumelles */
+.jumelles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.jumelle { font-family: var(--f-display); font-size: 0.85rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; }
+.jumelle b { font-weight: 700; } .jumelle .num { color: var(--muted); }
+
+/* Faits */
+.question { margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-left: 4px solid var(--clf); background: var(--surface); font-size: 1.1rem; max-width: 46rem; }
+.faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 1.25rem; }
+.fait { background: var(--surface); padding: 1.1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.fait b { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--clf); }
+.fait span { font-size: 0.95rem; line-height: 1.45; }
+.jeu { background: var(--surface); border: 1px solid var(--rule); margin-top: 1.25rem; padding: 1.4rem 1.25rem; display: grid; gap: 1rem; max-width: 46rem; }
+.jeu .q { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.6rem); line-height: 1.2; }
+.jeu .etape { font-family: var(--f-data); font-size: 0.8rem; color: var(--muted); }
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.choix button { font: 700 1.05rem var(--f-display); font-stretch: 112%; color: var(--fg); background: var(--bg); border: 2px solid var(--rule); border-radius: 8px; padding: 0.8rem 0.6rem; cursor: pointer; }
+.choix button:hover:not(:disabled) { border-color: var(--clf); }
+.choix button.bon { border-color: var(--hausse); background: color-mix(in srgb, var(--hausse) 14%, var(--bg)); }
+.choix button.faux { border-color: var(--baisse); background: color-mix(in srgb, var(--baisse) 14%, var(--bg)); }
+.choix button:disabled { cursor: default; }
+.verdict { font-size: 1rem; line-height: 1.5; }
+.jeu .actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.score { font-family: var(--f-display); font-weight: 700; }
+.ligne { display: grid; grid-template-columns: 1fr minmax(6.5rem, 9.5rem) 1fr; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
+.ligne .cat { text-align: center; font-family: var(--f-display); font-stretch: 112%; font-weight: 500; line-height: 1.15; font-size: 0.8rem; }
+.ligne .g, .ligne .d { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.ligne .g { flex-direction: row-reverse; }
+.ligne .barre-d { height: 14px; border-radius: 3px; transition: width .4s ease; flex: none; }
+.ligne .g .barre-d { background: var(--clf); }
+.ligne .d .barre-d { background: var(--f-resto); }
+.ligne .v { font-family: var(--f-data); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.ligne .gagne { color: var(--fg); font-weight: 600; }
+.reco { background: var(--surface); border: 1px solid var(--rule); padding: 0.4rem 1.25rem 1.2rem; margin-top: 1.25rem; position: relative; overflow: hidden; max-width: 46rem; }
+.reco::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(90deg, var(--f-alim) 0 12px, transparent 12px 24px); }
+ul { padding-left: 1.2rem; } li { margin-top: 0.4rem; }
+dl.gloss { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 0.7rem 1.25rem; margin: 1rem 0 0; }
+dl.gloss dt { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; }
+dl.gloss dd { margin: 0; line-height: 1.5; }
+@media (max-width: 520px) {
+  dl.gloss { grid-template-columns: 1fr; gap: 0.1rem; } dl.gloss dt { margin-top: 0.6rem; }
+  .ligne { grid-template-columns: 1fr 5.5rem 1fr; }
+}
+footer { margin-top: 3rem; padding-block: 1rem 3rem; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--muted); }
+.sources li { font-size: 0.93rem; }
+
+/* Organisation en onglets */
+html { scroll-padding-top: calc(var(--h-entete, 56px) + 6rem); }
+.choix-ville { position: sticky; top: calc(var(--h-entete, 56px) + env(safe-area-inset-top, 0px)); z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem;
+  margin-top: 1.25rem; padding: 0.6rem 0.9rem; background: var(--fg); color: var(--bg); border-radius: 6px; font-family: var(--f-display); box-shadow: 0 6px 18px rgb(0 0 0 / .12); }
+.choix-ville label { font-weight: 700; font-size: 0.9rem; }
+.choix-ville select { font: 800 1.05rem var(--f-display); font-stretch: 112%; color: var(--fg); background: var(--surface); border: 0; border-radius: 4px; padding: 0.4rem 0.6rem; min-height: 44px; max-width: 100%; }
+.choix-ville .note { font-size: 0.86rem; opacity: 0.85; }
+@media (max-width: 600px) { .choix-ville { padding: 0.45rem 0.6rem; flex-wrap: nowrap; margin-top: 0.9rem; } .choix-ville .note { display: none; } .choix-ville select { flex: 1 1 auto; min-width: 0; } .choix-ville label { font-size: 0.82rem; } }
+.entete { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--rule);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.entete-in { max-width: 72rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: 2rem; }
+.entete .marque { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 1.1rem; color: var(--fg); text-decoration: none; padding-block: 0.7rem; }
+nav.onglets { display: flex; gap: 0.15rem; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+nav.onglets::-webkit-scrollbar { display: none; }
+nav.onglets a { flex: none; padding: 0.8rem 0.75rem 0.7rem; font: 700 0.95rem var(--f-display); font-stretch: 112%; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+nav.onglets a:hover { color: var(--fg); }
+nav.onglets a.discret { margin-left: auto; font-weight: 500; font-size: 0.85rem; }
+nav.onglets a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--clf); }
+@media (max-width: 700px) { .entete .marque { padding-block: 0.6rem 0; } nav.onglets { flex-basis: 100%; margin-inline: -0.75rem; } }
+.page { max-width: 72rem; margin-inline: auto; padding-bottom: 1rem; }
+.tete-onglet { padding-top: 2rem; }
+.tete-onglet h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.tete-onglet .chapo { margin-top: 0.6rem; }
+.sousnav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+.sousnav .chip { font-size: 0.82rem; }
+h2.groupe { margin-top: 3.25rem; padding-top: 0.9rem; border-top: 3px solid var(--fg); font-size: clamp(1.3rem, 3vw, 1.65rem); }
+h2.groupe + section.bloc { padding-top: 1.25rem; }
+details.cartouche { padding: 0; border-left-width: 4px; }
+details.cartouche summary { cursor: pointer; list-style: none; padding: 0.5rem 0.85rem; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 0.82rem; color: var(--f-marchand); }
+details.cartouche summary::-webkit-details-marker { display: none; }
+details.cartouche summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 900; }
+details.cartouche[open] summary::before { content: "−"; }
+details.cartouche p { margin: 0; padding: 0 0.9rem 0.75rem; }
+nav.suite { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+nav.suite a { font: 700 1rem var(--f-display); font-stretch: 112%; text-decoration: none; padding: 0.6rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--fg); }
+nav.suite a:hover { border-color: var(--clf); }
+ol.essentiel { list-style: none; counter-reset: e; padding: 0; margin: 1rem 0 0; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); max-width: 52rem; }
+ol.essentiel li { counter-increment: e; margin: 0; background: var(--surface); padding: 0.9rem 1rem 0.9rem 3.2rem; position: relative; line-height: 1.5; }
+ol.essentiel li::before { content: counter(e); position: absolute; left: 1rem; top: 0.75rem; font: 900 1.5rem/1 var(--f-display); font-stretch: 125%; color: var(--clf); }
+ol.essentiel a { font-family: var(--f-display); font-size: 0.88rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.porte { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; color: var(--fg); position: relative; overflow: hidden; }
+.porte::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: repeating-linear-gradient(90deg, var(--store-a) 0 12px, transparent 12px 24px); }
+.porte b { font: 800 1.15rem var(--f-display); font-stretch: 125%; margin-top: 0.2rem; }
+.porte span { font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+.porte ul { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.93rem; line-height: 1.45; color: var(--fg); }
+.porte li { margin: 0.15rem 0; }
+.porte em { font: normal 700 0.9rem var(--f-display); color: var(--clf); margin-top: auto; padding-top: 0.5rem; }
+ul.pourqui { padding-left: 1.2rem; line-height: 1.55; }
+ul.pourqui li { margin: 0.35rem 0; }
+.ess-note { font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+.acc-v-intro { color: var(--muted); margin: 0.4rem 0 0; }
+.acc-villes { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
+.acc-villes .chip { cursor: pointer; font-size: 0.95rem; padding: 0.4rem 0.8rem; }
+.acc-villes .chip small { color: var(--muted); font-weight: 400; margin-left: 0.35rem; font-size: 0.8rem; }
+.porte:hover { border-color: var(--clf); }
+table.villes-t th { cursor: default; vertical-align: bottom; }
+table.villes-t th:not(:first-child), table.villes-t td.n { text-align: center; }
+table.villes-t td:first-child { font-family: var(--f-display); font-weight: 700; }
+table.villes-t tbody tr:nth-child(even) { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+table.villes-t tbody tr:hover { background: color-mix(in srgb, var(--clf) 10%, transparent); }
+.explication { margin: 0 0 0.9rem; max-width: 46rem; font-size: 0.95rem; line-height: 1.5; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.explication b { font-family: var(--f-display); }
+.legende .rond { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 1.6px solid var(--fg); box-sizing: border-box; }
+.intro-section { max-width: 46rem; margin: 0.6rem 0 0.9rem; font-size: 1rem; line-height: 1.6; }
+.questions-m { max-width: 46rem; margin: 0.4rem 0 0; padding-left: 1.4rem; line-height: 1.55; }
+.questions-m li { margin-top: 0.35rem; }
+.matrice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+@media (max-width: 680px) { .matrice { grid-template-columns: minmax(0, 1fr); } }
+.case { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 8px; padding: 0.85rem 1rem 1rem; }
+.case h4 { margin: 0; font: 800 1.1rem var(--f-display); font-stretch: 112%; color: var(--fg); }
+.case .sous { margin: 0.2rem 0 0.75rem; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
+.case ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.case li { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; }
+.case li .nom-c { font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; }
+.case li .chiffres { grid-column: 2; font-family: var(--f-data); font-size: 0.78rem; color: var(--muted); }
+.case .vide { font-size: 0.9rem; color: var(--muted); }
+.pt { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; vertical-align: 0.05rem; }
+.legende-m { font-family: var(--f-display); font-size: 0.82rem; color: var(--muted); margin: 0.7rem 0 0; }
+table.dico-c th:nth-child(n+3), table.dico-c td.n { text-align: center; }
+table.dico-c th { vertical-align: bottom; }
+table.dico-c tbody tr:nth-child(even) { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+table.dico-c tbody tr:hover { background: color-mix(in srgb, var(--clf) 10%, transparent); }
+.voir-plus { display: inline-block; margin-top: 0.75rem; min-height: 44px; padding: 0.5rem 1.1rem; font: 700 0.92rem var(--f-display); font-stretch: 112%; color: var(--fg); background: var(--surface); border: 1.5px solid var(--fg); border-radius: 999px; cursor: pointer; }
+.voir-plus:hover { background: var(--fg); color: var(--bg); }
+.voir-plus[hidden] { display: none; }
+table.sans-naf th:nth-child(2), table.sans-naf td:nth-child(2) { display: none; }
+.case .autres-n { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; font-family: var(--f-display); }
+
+.modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; max-width: 72rem; }
+@media (max-width: 900px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mode { padding: 0.55rem 0.8rem; } .mode span { display: none; } .mode b { font-size: 0.95rem; } }
+.barre-c { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; max-width: 100%; }
+.barre-c[hidden] { display: none; }
+.verdict-o { display: inline-block; font: 800 0.9rem var(--f-display); padding: 0.15rem 0.6rem; border-radius: 999px; margin-right: 0.3rem; color: var(--surface); background: var(--muted); }
+.verdict-o.v-b { background: var(--hausse); } .verdict-o.v-p { background: var(--baisse); } .verdict-o.v-n { background: var(--clf); }
+.mode { text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 2px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; min-height: 44px; }
+.mode b { font: 800 1.05rem var(--f-display); font-stretch: 112%; }
+.mode span { font-size: 0.9rem; color: var(--muted); }
+.mode[aria-pressed="true"] { border-color: var(--clf); box-shadow: inset 0 0 0 1px var(--clf); }
+.mode:hover { border-color: var(--clf); }
+.barre-o { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-top: 1rem; font-family: var(--f-display); }
+.barre-o label { font-weight: 700; }
+.barre-o select { font: 700 1.05rem var(--f-display); min-height: 44px; padding: 0.4rem 0.6rem; max-width: 100%; background: var(--surface); }
+.resume-o { margin: 1rem 0 0; max-width: 46rem; }
+ol.resultats { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.75rem; }
+li.res { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.res-mini { display: inline-flex; flex-direction: column; align-items: center; flex: none; line-height: 1; align-self: center; }
+.res-mini small { font: 0.62rem var(--f-display); color: var(--muted); margin-top: 1px; }
+.res-courbe { display: block; overflow: visible; }
+.res-local { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.res-local b { color: var(--fg); }
+.res-local span { font-style: italic; }
+ul.res-raisons li.off { opacity: 0.55; }
+details.poids { margin-top: 1rem; max-width: 46rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.55rem 0.9rem; }
+details.poids summary { cursor: pointer; font: 700 0.95rem var(--f-display); }
+details.poids summary span { font: 400 0.85rem var(--f-body); color: var(--muted); margin-left: 0.4rem; }
+.poids-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem 1.4rem; margin-top: 0.8rem; }
+.poids-l { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.2rem 0.6rem; font-size: 0.9rem; }
+.poids-l > span { grid-column: 1 / -1; line-height: 1.3; }
+.poids-l small { color: var(--muted); }
+.poids-l input { width: 100%; accent-color: var(--clf); min-height: 28px; }
+.poids-l output { font: 0.8rem var(--f-display); color: var(--clf); min-width: 7.5rem; text-align: right; }
+.res-tete { display: flex; align-items: baseline; gap: 0.6rem; }
+.res-rang { font: 900 1.6rem/1 var(--f-display); font-stretch: 125%; color: var(--clf); }
+.res-nom { font: 800 1.05rem/1.2 var(--f-display); font-stretch: 112%; flex: 1; min-width: 0; }
+.res-note { font-family: var(--f-display); color: var(--muted); white-space: nowrap; }
+.res-note b { font-size: 1.35rem; font-weight: 900; color: var(--fg); }
+.res-barre { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.res-barre span { display: block; height: 100%; background: var(--clf); border-radius: 3px; }
+ul.res-raisons { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; font-size: 0.9rem; line-height: 1.4; }
+ul.res-raisons li { margin: 0; padding-left: 1.3rem; position: relative; }
+ul.res-raisons li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-family: var(--f-display); }
+ul.res-raisons li.plus::before { content: "✓"; color: var(--hausse); }
+ul.res-raisons li.moins::before { content: "!"; color: var(--baisse); left: 0.25rem; }
+ul.res-raisons li.neutre::before { content: "·"; color: var(--muted); left: 0.2rem; }
+.res-zones { margin-top: auto; align-self: flex-start; font: 700 0.88rem var(--f-display); color: var(--clf); background: none; border: 0; padding: 0.4rem 0; cursor: pointer; min-height: 44px; text-align: left; }
+.res-zones:hover { text-decoration: underline; }
+.zones { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; margin-top: 0.5rem; }
+@media (max-width: 760px) { .zones { grid-template-columns: minmax(0, 1fr); } }
+ol.z-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+ol.z-liste li { margin: 0; display: flex; gap: 0.7rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.z-num { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 5px; background: var(--hausse); color: var(--surface); font: 900 0.95rem/1.7rem var(--f-display); text-align: center; }
+.z-det { font-size: 0.86rem; color: var(--muted); }
+.z-rev { display: inline-block; font: 700 0.75rem var(--f-display); padding: 0.08rem 0.45rem; border-radius: 999px; margin-top: 0.3rem; border: 1px solid var(--rule); color: var(--fg); }
+.z-rev-a { border-color: var(--clf); color: var(--clf); } .z-rev-m { border-color: var(--f-resto); color: var(--f-resto); }
+.z-carte { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem; text-align: center; }
+.z-carte svg { width: 100%; height: auto; max-height: 460px; }
+.z-charge { color: var(--muted); font-size: 0.9rem; padding: 2rem 0; }
+.z-carte figcaption { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; justify-content: center; font: 0.78rem var(--f-display); color: var(--muted); margin-top: 0.5rem; }
+.z-carte figcaption i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.3rem; vertical-align: -0.05rem; }
+.z-note { font-size: 0.9rem; color: var(--muted); max-width: 46rem; margin-top: 0.9rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="store" aria-hidden="true"></div>
+<header class="entete">
+  <div class="entete-in">
+    <a class="marque" href="#accueil">Vitrines des grandes villes</a>
+    <nav class="onglets" aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#villes">Les grandes villes</a><a href="#maville">Votre ville</a><a href="#ouvrir">Où ouvrir ?</a><a class="discret" href="#methode">Annexes</a></nav>
+  </div>
+</header>
+<main class="page">
+<div class="onglet" id="accueil" hidden>
+<header class="une">
+  <p class="eyebrow">Étude de marché sur données ouvertes · M2 MAE · IAE Clermont Auvergne · décembre 2026</p>
+  <h1>Vitrines des grandes villes</h1>
+  <p class="chapo">Un site pour comprendre comment évoluent les commerces de nos centres-villes, et pour savoir où ouvrir le sien. Il compare <span class="n-villes">11</span> grandes villes françaises à partir de données publiques : le répertoire SIRENE de l'INSEE, de 2000 à 2026.</p>
+</header>
+<div class="constats" id="g-kpis"></div>
+<section class="bloc" id="acc-villes-bloc" aria-labelledby="t-accv"><h2 id="t-accv">Les <span class="n-villes">11</span> villes étudiées</h2>
+<p class="acc-v-intro">Les villes-centres des 22 métropoles françaises, de la plus peuplée à la moins peuplée. Cliquez sur une ville pour voir son portrait.</p>
+<div class="acc-villes" id="acc-villes"></div></section>
+<section class="bloc" id="parcours" aria-labelledby="t-parc"><h2 id="t-parc">Ce que vous pouvez faire</h2>
+<div class="portes">
+<a class="porte" href="#villes"><b>Comparer les grandes villes</b><span>Une vue d'ensemble, sans mettre aucune ville en avant.</span><ul><li>quels commerces progressent ou reculent depuis 2015</li><li>combien de temps durent les nouveaux commerces</li><li>la place des chaînes, le lien avec le revenu et l'immobilier</li></ul><em>Les grandes villes →</em></a>
+<a class="porte" href="#maville"><b>Zoomer sur une ville</b><span>Choisissez une ville et comparez-la aux autres.</span><ul><li>son portrait et ses chiffres clés</li><li>les ouvertures, fermetures et catégories en hausse</li><li>les commerces qui y manquent ou y sont nombreux</li></ul><em>Votre ville →</em></a>
+<a class="porte" href="#ouvrir"><b>Trouver où ouvrir</b><span>Un outil de recherche pour un porteur de projet.</span><ul><li>un commerce donné : les villes les plus favorables</li><li>une ville donnée : les commerces à y ouvrir</li><li>un commerce et une ville : un verdict</li><li>aucune idée : les meilleures combinaisons</li><li>les rues commerçantes, sur une petite carte</li></ul><em>Où ouvrir ? →</em></a>
+</div></section>
+<section class="bloc col" id="pourqui" aria-labelledby="t-pq">
+  <h2 id="t-pq">À qui sert ce site ?</h2>
+  <ul class="pourqui">
+    <li><b>Aux porteurs de projet</b>, pour vérifier qu'un commerce a sa place dans une ville avant d'aller plus loin.</li>
+    <li><b>Aux villes et aux managers de centre-ville</b>, pour situer leur commerce par rapport aux autres grandes villes.</li>
+    <li><b>Aux étudiants et aux curieux</b>, pour voir ce que racontent les données publiques sur nos rues commerçantes.</li>
+  </ul>
+  <p class="ess-note">Bon à savoir : chaque ville est comparée à la <strong>médiane</strong>, c'est-à-dire la ville du milieu, pour que Paris n'écrase pas les moyennes. Aucune donnée personnelle n'est publiée. Les définitions, les limites et les sources sont dans les <a href="#methode">Annexes</a>.</p>
+</section>
+<nav class="suite" aria-label="Onglets voisins"><span></span><a href="#villes">Les grandes villes →</a></nav>
+</div>
+<div class="onglet" id="villes" hidden>
+<div class="tete-onglet">
+  <h2>Les grandes villes</h2>
+  <p class="chapo">Le commerce dans les <span class="n-villes">11</span> villes étudiées, sans mettre aucune ville en avant : ce qui progresse, ce qui recule, qui tient les commerces et dans quel contexte économique. On compare toujours à la ville médiane, pour que Paris n'écrase pas les moyennes.</p>
+  <nav class="sousnav" aria-label="Dans cet onglet"><a class="chip" href="#gv-vue">Densité et tableau de bord</a><a class="chip" href="#gv-classement">Classement</a><a class="chip" href="#gv-tendances">Tendances par catégorie</a><a class="chip" href="#gv-rotation">Renouvellement</a><a class="chip" href="#cl-survie">Survie</a><a class="chip" href="#gv-chaines">Chaînes</a><a class="chip" href="#gv-richesse">Revenu et densité</a><a class="chip" href="#gv-immo">Immobilier</a><a class="chip" href="#gv-jumelles">Villes jumelles</a></nav>
+</div>
+
+<h2 class="groupe">L'offre commerciale</h2>
+<section class="bloc" id="gv-vue" aria-labelledby="t-hist">
+  <h3 id="t-hist" style="margin-top:0">Commerces pour 1 000 habitants, 2000-2021</h3>
+  <div class="controles"><label for="h-sel">Mettre une ville en évidence</label><select id="h-sel"><option value="">aucune</option></select></div>
+  <figure>
+    <div class="graph"><div id="g-hist"></div></div>
+    <figcaption class="lecture" id="lecture-hist"><strong>Lecture</strong></figcaption>
+  </figure>
+  <details class="cartouche"><summary>Définition : Densité commerciale</summary><p>Le nombre de commerces pour 1 000 habitants. C'est le premier indicateur qu'un marketeur regarde : il dit si un marché est dense ou clairsemé, sans dire s'il est rentable.</p></details>
+
+  <h3 id="tableau">Tableau de bord des <span class="n-villes">11</span> villes</h3>
+  <div class="panneau">
+    <div class="dico-wrap">
+      <table class="dico villes-t">
+        <thead><tr><th>Ville</th><th>Population</th><th>Revenu médian 2021</th><th>Taux de pauvreté 2021</th><th>Prix du m² 2025</th><th>Commerces pour 1 000 hab.</th><th>Évolution des commerces 2015-2026</th></tr></thead>
+        <tbody id="t-villes-b"></tbody>
+      </table>
+    </div>
+  </div>
+  <p style="font-size:0.9rem;color:var(--muted)">Revenu médian par unité de consommation (Filosofi). Taux de pauvreté : part des personnes sous 60 % du revenu médian. Prix : médiane des ventes d'appartements (DVF). Strasbourg et Metz (Alsace-Moselle) ne sont pas publiées dans DVF.</p>
+</section>
+<section class="bloc" id="gv-classement" aria-labelledby="t-gv1">
+  <h3 id="t-gv1" style="margin-top:0">Classement des <span class="n-villes">11</span> villes</h3>
+  <details class="cartouche"><summary>Définition : Concurrence</summary><p>Les commerces qui vendent les mêmes produits aux mêmes clients. Le nombre de commerces de même catégorie en donne une première idée, sans mesurer la qualité de l'offre.</p></details>
+  <div class="metriques" id="gv-metriques" role="group" aria-label="Indicateur"></div>
+  <p class="explication" id="m-explication" aria-live="polite"></p>
+  <figure>
+    <div class="graph"><div id="g-classement"></div></div>
+    <figcaption class="lecture" id="lecture-classement"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="gv-tendances" aria-labelledby="t-gv2">
+  <h3 id="t-gv2" style="margin-top:0">Évolution par catégorie et par ville</h3>
+  <div class="controles">
+    <label for="t-deb">Période : de</label><select id="t-deb"></select>
+    <label for="t-fin">à</label><select id="t-fin"></select>
+  </div>
+  <figure>
+    <div class="graph"><div class="legende-grille" id="leg-tendances"></div><div id="g-tendances"></div><button type="button" class="voir-plus" id="tend-plus" aria-expanded="false"></button></div>
+    <figcaption class="lecture" id="lecture-tendances"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="gv-rotation" aria-labelledby="t-gv8">
+  <h3 id="t-gv8" style="margin-top:0">Renouvellement : combien ouvrent, combien ferment ?</h3>
+  <details class="cartouche"><summary>Définition : Taux de rotation</summary><p>Les ouvertures et les fermetures d'une année rapportées au nombre de commerces au 1<sup>er</sup> janvier. Un marché où l'on ouvre et ferme beaucoup est facile d'accès, mais instable.</p></details>
+  <figure>
+    <div class="graph"><div id="g-rotation"></div></div>
+    <figcaption class="lecture" id="lecture-rotation"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="cl-survie" aria-labelledby="t-cl4">
+  <h3 id="t-cl4" style="margin-top:0">Les nouveaux commerces durent-ils ?</h3>
+  <div class="controles"><label for="s-ville">Ville</label><select id="s-ville"><option value="">Toutes les villes ensemble</option></select></div>
+  <details class="cartouche"><summary>Définition : Taux de survie</summary><p>Part des commerces créés qui sont encore ouverts trois ans plus tard. Plus il est bas, plus l'entrée sur ce marché est risquée.</p></details>
+  <figure>
+    <div class="graph"><div id="g-survie"></div></div>
+    <figcaption class="lecture" id="lecture-survie"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Qui tient les commerces</h2>
+<section class="bloc" id="gv-chaines" aria-labelledby="t-gv7">
+  <h3 id="t-gv7" style="margin-top:0">Les chaînes gagnent-elles du terrain ? 2015-2026</h3>
+  <p class="intro-section">Un commerce peut appartenir à trois types de propriétaires : une <strong>chaîne</strong> (une même entreprise qui exploite au moins 5 commerces en France), un <strong>réseau</strong> (une même enseigne portée par au moins 15 entreprises différentes, le plus souvent des franchisés), ou un <strong>indépendant</strong>. Le graphique montre la part des chaînes et des réseaux dans chaque ville : <strong>tout le reste, ce sont des commerces indépendants</strong>. Une part de 15 % veut donc dire que 85 % des commerces de la ville sont indépendants.</p>
+  <details class="cartouche"><summary>Définition : Intégration de la distribution</summary><p>Quand une même entreprise ou un même réseau contrôle de nombreux points de vente, on parle de distribution intégrée. Elle pèse sur les prix et les loyers, et laisse moins de place aux indépendants.</p></details>
+  <figure>
+    <div class="graph"><div class="legende"><span><i class="rond" style="background:var(--surface)"></i>2015</span><span><i class="rond" style="background:var(--fg)"></i>2026</span><span>Le trait relie les deux dates ; le chiffre donne la part en 2015 puis en 2026.</span></div><div id="g-chaines"></div></div>
+    <figcaption class="lecture" id="lecture-chaines"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Le contexte économique</h2>
+<section class="bloc" id="gv-richesse" aria-labelledby="t-gv4">
+  <h3 id="t-gv4" style="margin-top:0">Revenu et densité commerciale</h3>
+  <details class="cartouche"><summary>Définition : le coefficient de corrélation r</summary><p>Le nombre r mesure si deux grandeurs vont ensemble, sur une échelle de −1 à 1. Proche de 1 : quand l'une est élevée, l'autre l'est aussi. Proche de −1 : quand l'une est élevée, l'autre est basse. Proche de 0 : aucun lien. On parle de lien fort au-delà de 0,7 (ou en dessous de −0,7), de lien modéré entre 0,4 et 0,7. Attention : une corrélation ne prouve pas que l'une est la cause de l'autre, et avec peu de villes, une seule ville atypique (comme Paris) peut la faire varier beaucoup.</p></details>
+  <figure>
+    <div class="graph"><div id="g-richesse"></div></div>
+    <figcaption class="lecture" id="lecture-richesse"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="gv-immo" aria-labelledby="t-gv6">
+  <h3 id="t-gv6" style="margin-top:0">Prix du m² des appartements en 2025, et évolution depuis 2021</h3>
+  <figure>
+    <div class="graph"><div class="legende"><span><i style="background:var(--autres)"></i>prix en 2025</span><span><i class="rond" style="background:var(--surface)"></i>prix en 2021</span><span>le pourcentage donne l'évolution entre les deux</span></div><div id="g-immo"></div></div>
+    <figcaption class="lecture" id="lecture-immo"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Les villes qui se ressemblent</h2>
+<section class="bloc col" id="gv-jumelles" aria-labelledby="t-gv3">
+  <h3 id="t-gv3" style="margin-top:0">Villes jumelles</h3>
+  <p>Deux villes sont « jumelles » quand leur structure commerciale se ressemble : les mêmes catégories y sont plus ou moins présentes que dans la ville médiane. Chaque ville est reliée à celle qui lui ressemble le plus (r va de −1, profils opposés, à 1, profils identiques). Une ville jumelle sert de ville témoin : on peut y observer une idée de commerce avant de l'ouvrir.</p>
+  <details class="cartouche"><summary>Définition : le coefficient de corrélation r</summary><p>Le nombre r mesure si deux grandeurs vont ensemble, sur une échelle de −1 à 1. Proche de 1 : quand l'une est élevée, l'autre l'est aussi. Proche de −1 : quand l'une est élevée, l'autre est basse. Proche de 0 : aucun lien. On parle de lien fort au-delà de 0,7 (ou en dessous de −0,7), de lien modéré entre 0,4 et 0,7. Attention : une corrélation ne prouve pas que l'une est la cause de l'autre, et avec peu de villes, une seule ville atypique (comme Paris) peut la faire varier beaucoup.</p></details>
+  <div class="jumelles" id="jumelles"></div>
+</section>
+<nav class="suite" aria-label="Onglets voisins"><a href="#accueil">← Accueil</a><a href="#maville">Votre ville →</a></nav>
+</div>
+<div class="onglet" id="maville" hidden>
+<div class="tete-onglet">
+  <h2>Votre ville</h2>
+  <p class="chapo">Choisissez une ville : toutes les analyses de cet onglet se recalculent pour elle et la comparent aux autres. Clermont-Ferrand est affichée par défaut. Pour chercher où ouvrir un commerce, voir l'onglet suivant.</p>
+  <nav class="sousnav" aria-label="Dans cet onglet"><a class="chip" href="#v-portrait">Portrait</a><a class="chip" href="#faits">Le saviez-vous</a><a class="chip" href="#v-jumelles">Villes qui lui ressemblent</a><a class="chip" href="#gv-revenu">Revenu et pauvreté</a><a class="chip" href="#cl-ecarts">Hausses et baisses</a><a class="chip" href="#cl-bilan">Ouvertures et fermetures</a><a class="chip" href="#cl-loupe">Une catégorie à la loupe</a><a class="chip" href="#cl-chaine">Chaînes et réseaux</a><a class="chip" href="#cl-matrice">Matrice des opportunités</a><a class="chip" href="#ville">Toutes les catégories</a><a class="chip" href="#dico">Dictionnaire</a></nav>
+</div>
+<div class="choix-ville" id="choix-ville">
+  <label for="v-sel">Ville analysée</label>
+  <select id="v-sel"></select>
+  <span class="note">comparée à la médiane des <span class="n-autres">10</span> autres villes</span>
+</div>
+
+<h2 class="groupe">En bref</h2>
+<section class="bloc" id="v-portrait" aria-labelledby="t-portrait">
+  <h3 id="t-portrait" style="margin-top:0">Portrait de <span class="v-nom">Clermont-Ferrand</span></h3>
+  <div class="constats" id="g-kpis-v"></div>
+  <h3>Commerces pour 1 000 habitants, 2000-2021</h3>
+  <figure>
+    <div class="graph"><div id="g-hist-v"></div></div>
+    <figcaption class="lecture" id="lecture-hist-v"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="faits" aria-labelledby="t-faits">
+  <h3 id="t-faits" style="margin-top:0">Le saviez-vous</h3>
+  <div class="faits" id="g-faits"></div>
+</section>
+<section class="bloc col" id="v-jumelles" aria-labelledby="t-vjum">
+  <h3 id="t-vjum" style="margin-top:0">Les villes qui ressemblent à <span class="v-nom">Clermont-Ferrand</span></h3>
+  <p id="v-jumelles-txt"></p>
+  <div class="jumelles" id="v-jumelles-l"></div>
+</section>
+<h2 class="groupe">Le contexte économique</h2>
+<section class="bloc" id="gv-revenu" aria-labelledby="t-gv5">
+  <h3 id="t-gv5" style="margin-top:0">Revenu médian et pauvreté</h3>
+  <details class="cartouche"><summary>Définition : Pouvoir d'achat</summary><p>Ce que les ménages peuvent dépenser. Ici, on le mesure par le revenu médian par unité de consommation : la moitié des ménages gagnent plus, l'autre moitié moins.</p></details>
+  <figure>
+    <div class="graph"><div id="g-rfl"></div></div>
+    <figcaption class="lecture" id="lecture-rfl"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Ce qui change</h2>
+<section class="bloc" id="cl-ecarts" aria-labelledby="t-cl1">
+  <h3 id="t-cl1" style="margin-top:0">Les plus fortes hausses et baisses, 2015-2026</h3>
+  <details class="cartouche"><summary>Définition : Saturation</summary><p>Un marché est saturé quand l'offre dépasse la demande. Une forte hausse du nombre de commerces peut annoncer une saturation : les nouveaux arrivants se partagent les mêmes clients.</p></details>
+  <figure>
+    <div class="graph"><div id="g-ecarts"></div></div>
+    <figcaption class="lecture" id="lecture-ecarts"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="cl-bilan" aria-labelledby="t-bilan">
+  <h3 id="t-bilan" style="margin-top:0">Ouvertures et fermetures par an</h3>
+  <figure>
+    <div class="graph"><div id="g-bilan"></div></div>
+    <figcaption class="lecture" id="lecture-bilan"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<section class="bloc" id="cl-loupe" aria-labelledby="t-cl2">
+  <h3 id="t-cl2" style="margin-top:0">Une catégorie, comparée aux autres villes</h3>
+  <details class="cartouche"><summary>Définition : Opportunité de marché</summary><p>Une demande non satisfaite : une catégorie peu présente par rapport aux autres villes peut en être le signe. Il faut le vérifier par une enquête auprès des clients, qui est justement l'étude à payer.</p></details>
+  <div class="controles"><label for="choix-cat">Catégorie :</label><select id="choix-cat"></select></div>
+  <figure>
+    <div class="duo">
+      <div class="graph"><div id="g-serie"></div></div>
+      <div class="graph"><div id="g-densite"></div></div>
+    </div>
+    <figcaption class="lecture" id="lecture-cat"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Qui tient les commerces</h2>
+<section class="bloc" id="cl-chaine" aria-labelledby="t-cl3">
+  <h3 id="t-cl3" style="margin-top:0">Qui possède les commerces ?</h3>
+  <p class="intro-section">Même idée, catégorie par catégorie : pour chaque type de commerce, la part tenue par une <strong>chaîne</strong> (au moins 5 commerces pour une même entreprise) ou un <strong>réseau</strong> (une même enseigne chez au moins 15 entreprises, souvent des franchisés). <strong>Le reste, ce sont des commerces indépendants.</strong> Une catégorie peu « chaînisée » laisse plus de place à un nouvel indépendant.</p>
+  <details class="cartouche"><summary>Définition : Chaîne et franchise</summary><p>Une chaîne est une entreprise qui exploite au moins cinq établissements. Une enseigne de réseau est un nom partagé par au moins 15 entreprises distinctes, le plus souvent des franchisés : une entreprise indépendante qui exploite une marque contre redevance.</p></details>
+  <figure>
+    <div class="graph"><div id="g-chaine"></div></div>
+    <figcaption class="lecture" id="lecture-chaine"><strong>Lecture</strong></figcaption>
+  </figure>
+</section>
+<h2 class="groupe">Les opportunités</h2>
+<section class="bloc" id="cl-matrice" aria-labelledby="t-matrice">
+  <h3 id="t-matrice" style="margin-top:0">Matrice des opportunités</h3>
+  <details class="cartouche"><summary>Définition : Matrice de portefeuille</summary><p>Un outil de décision qui place des marchés sur deux axes pour les classer en quatre groupes, à la manière de la matrice BCG. Ici : l'offre est-elle rare ou abondante à Clermont, et progresse-t-elle ?</p></details>
+  <p class="intro-section">Pour chaque type de commerce, on se pose deux questions sur <span class="v-nom">Clermont-Ferrand</span> :</p>
+  <ol class="questions-m">
+    <li><strong>Y en a-t-il déjà beaucoup ?</strong> On compare le nombre de ces commerces pour 1 000 habitants à celui de la ville médiane des autres villes.</li>
+    <li><strong>Leur nombre augmente-t-il vite ?</strong> On compare leur évolution depuis 2015 à celle de l'ensemble des commerces de la ville (<span id="m-ref">+20 %</span>).</li>
+  </ol>
+  <p class="intro-section">Les deux réponses rangent chaque type de commerce dans l'une des quatre cases.</p>
+  <div class="matrice" id="g-matrice-cases"></div>
+  <button type="button" class="voir-plus" id="mat-plus" aria-expanded="false"></button>
+  <p class="legende-m"><span class="pt" style="background:var(--hausse)"></span> les nouveaux commerces de cette catégorie tiennent plus longtemps que la moyenne (survie à 3 ans) &nbsp; <span class="pt" style="background:var(--baisse)"></span> moins longtemps</p>
+  <figure>
+    <figcaption class="lecture" id="lecture-matrice"><strong>Lecture</strong></figcaption>
+  </figure>
+  <details class="cartouche" id="m-details"><summary>Voir la même chose sous forme de graphique</summary>
+    <div class="graph" style="margin:0 0.6rem 0.8rem">
+      <div class="legende" id="m-legende"></div>
+      <div id="g-matrice"></div>
+    </div>
+  </details>
+</section>
+<h2 class="groupe">Toutes les catégories</h2>
+<section class="bloc" id="ville" aria-labelledby="t-ville">
+  <h3 id="t-ville" style="margin-top:0">Ma ville en commerces</h3>
+  <details class="cartouche"><summary>Définition : Positionnement</summary><p>La place qu'un commerce veut occuper dans l'esprit du client : prix, qualité, proximité. Le choix de la catégorie et du quartier en découle.</p></details>
+  <p class="col">Choisissez une année. Chaque carte donne le nombre de commerces pour 1 000 habitants ; la jauge situe la ville entre la moins dotée (à gauche) et la mieux dotée (à droite), le trait gris marquant la médiane.</p>
+  <div class="panneau">
+    <div class="barre">
+            <label for="p-tri">Trier par</label>
+      <select id="p-tri">
+        <option value="dens">nombre pour 1 000 hab.</option>
+        <option value="evo">évolution depuis 2000</option>
+        <option value="ecart">écart à la médiane</option>
+      </select>
+      <div class="temps">
+        <span class="annee" id="p-annee-txt" aria-live="polite">2026</span>
+        <label class="sr" for="p-annee">Année</label>
+        <input type="range" id="p-annee" min="2000" max="2026" step="1" value="2026" aria-label="Année affichée">
+        <button class="jouer" id="p-jouer" type="button">▶ Lecture</button>
+      </div>
+    </div>
+    <div class="familles" id="p-familles" role="group" aria-label="Familles de commerces"></div>
+    <p class="resume" id="p-resume"></p>
+    <div class="grille" id="p-grille"></div>
+    <div style="padding:0 1.1rem 1.1rem"><button type="button" class="voir-plus" id="p-plus" aria-expanded="false"></button></div>
+  </div>
+</section>
+<section class="bloc" id="dico" aria-labelledby="t-dico">
+  <h3 id="t-dico" style="margin-top:0">Dictionnaire des commerces</h3>
+  <details class="cartouche"><summary>Définition : Canal de distribution</summary><p>La façon dont un produit atteint le client : boutique, site internet, catalogue. La vente à distance est le canal concurrent direct des boutiques.</p></details>
+  <p class="col">Les 35 catégories, avec leurs codes d'activité et leurs chiffres pour <span class="v-nom">Clermont-Ferrand</span>. Cliquez sur un en-tête pour trier.</p>
+  <div class="panneau">
+    <div class="barre"><label for="dico-q">Chercher</label><input id="dico-q" class="recherche" type="search" placeholder="coiffure, 56.10…"><button type="button" class="chip" id="naf-btn" aria-pressed="false">Afficher les codes NAF</button></div>
+    <div class="dico-wrap">
+      <table class="dico dico-c sans-naf" id="dico-t">
+        <thead><tr>
+          <th data-k="label" aria-sort="none">Catégorie</th>
+          <th data-k="naf" aria-sort="none">Codes NAF</th>
+          <th data-k="n26" aria-sort="descending">Ouverts 2026</th>
+          <th data-k="p1000" aria-sort="none">Pour 1 000 hab.</th>
+          <th data-k="evo" aria-sort="none">Évolution 2015-2026</th>
+          <th data-k="survie" aria-sort="none">Survie à 3 ans</th>
+          <th data-k="ei" aria-sort="none">Entrepreneurs individuels</th>
+        </tr></thead>
+        <tbody id="dico-b"></tbody>
+      </table>
+    </div>
+    <div style="padding:0.6rem 1.1rem 1.1rem"><button type="button" class="voir-plus" id="dico-plus" aria-expanded="false"></button></div>
+  </div>
+</section>
+<nav class="suite" aria-label="Onglets voisins"><a href="#villes">← Les grandes villes</a><a href="#ouvrir">Où ouvrir ? →</a></nav>
+</div>
+<div class="onglet" id="ouvrir" hidden>
+<div class="tete-onglet">
+  <h2>Où ouvrir ?</h2>
+  <p class="chapo">Quatre façons de chercher : partir d'une idée de commerce pour trouver les villes les plus favorables, partir d'une ville pour trouver les commerces qui y ont le plus de place, vérifier un projet précis (un commerce dans une ville), ou, sans aucune idée, découvrir les meilleures combinaisons. Puis voir dans quelles rues commerçantes s'installer.</p>
+</div>
+<section class="bloc" id="o-outil" aria-label="Recherche">
+  <div class="modes" role="group" aria-label="Type de recherche">
+    <button type="button" class="mode" id="mode-c" aria-pressed="true"><b>J'ai une idée de commerce</b><span>Dans quelle ville l'ouvrir ?</span></button>
+    <button type="button" class="mode" id="mode-v" aria-pressed="false"><b>J'ai une ville</b><span>Quel commerce y ouvrir ?</span></button>
+    <button type="button" class="mode" id="mode-d" aria-pressed="false"><b>J'ai les deux</b><span>Mon commerce dans ma ville : bonne idée ?</span></button>
+    <button type="button" class="mode" id="mode-r" aria-pressed="false"><b>Je n'ai aucune idée</b><span>Les meilleures combinaisons commerce + ville</span></button>
+  </div>
+  <div class="barre-o"><span class="barre-c"><label for="o-choix" id="o-label">Quel commerce ?</label><select id="o-choix"></select></span><span class="barre-c" id="o-c2" hidden><label for="o-choix2">Dans quelle ville ?</label><select id="o-choix2"></select></span></div>
+  <details class="poids" id="o-poids"><summary>Ce qui compte pour moi <span id="poids-etat">tous les critères comptent autant</span></summary><div class="poids-grille"><label class="poids-l"><span><b>La place</b> <small>peu de concurrents par habitant</small></span><input type="range" min="0" max="3" step="1" value="2" data-k="place" aria-describedby="pv-place"><output id="pv-place">compte</output></label><label class="poids-l"><span><b>Le dynamisme</b> <small>le nombre augmente depuis 2015</small></span><input type="range" min="0" max="3" step="1" value="2" data-k="dyn" aria-describedby="pv-dyn"><output id="pv-dyn">compte</output></label><label class="poids-l"><span><b>La solidité</b> <small>les commerces créés tiennent 3 ans</small></span><input type="range" min="0" max="3" step="1" value="2" data-k="sol" aria-describedby="pv-sol"><output id="pv-sol">compte</output></label><label class="poids-l"><span><b>Les indépendants</b> <small>peu de chaînes et de réseaux</small></span><input type="range" min="0" max="3" step="1" value="2" data-k="ind" aria-describedby="pv-ind"><output id="pv-ind">compte</output></label></div><button type="button" class="voir-plus" id="poids-raz">Remettre à égalité</button></details>
+  <p class="resume-o" id="o-intro"></p>
+  <ol class="resultats" id="o-res"></ol>
+  <button type="button" class="voir-plus" id="o-plus" aria-expanded="false"></button>
+  <details class="cartouche"><summary>Comment la note sur 10 est-elle calculée ?</summary><p>La note combine quatre critères, qui comptent autant chacun par défaut ; vous pouvez changer leur poids avec « Ce qui compte pour moi ». <b>La place</b> : peu de commerces de ce type pour 1 000 habitants, par rapport à la ville médiane. <b>Le dynamisme</b> : leur nombre augmente depuis 2015, signe d'une demande. <b>La solidité</b> : les commerces créés tiennent au moins 3 ans. <b>La place pour un indépendant</b> : peu de chaînes et de réseaux. Pour chaque critère, on regarde où se situe le choix par rapport aux autres (les autres villes, ou les autres commerces de la ville) : 10 veut dire le meilleur sur tous les critères. Les cas trop petits (moins de 5 commerces en 2015 ou en 2026) sont écartés, car un pourcentage n'y veut rien dire. La note est un outil de tri, pas une prévision de chiffre d'affaires : elle ne mesure ni la demande réelle, ni les loyers. Le prix d'achat des locaux commerciaux (DVF) est affiché à côté, à titre indicatif, sans entrer dans la note. Les tabacs et les pharmacies (activités soumises à licence) et les agences bancaires ne sont pas proposés.</p></details>
+</section>
+<section class="bloc" id="o-zones" aria-labelledby="z-titre">
+  <h3 id="z-titre" style="margin-top:0"></h3>
+  <p class="intro-section" id="z-intro"></p>
+  <div class="zones">
+    <ol class="z-liste" id="z-liste"></ol>
+    <figure class="z-carte"><div id="z-carte"></div><figcaption id="z-legende"></figcaption></figure>
+  </div>
+  <p class="z-note" id="z-note"></p>
+</section>
+<nav class="suite" aria-label="Onglets voisins"><a href="#maville">← Votre ville</a><span></span></nav>
+</div>
+<div class="onglet" id="methode" hidden>
+<div class="tete-onglet">
+  <h2>Annexes</h2>
+  <p class="chapo">Pour aller plus loin : les mots employés, ce que les données ne disent pas, et d'où elles viennent.</p>
+  <nav class="sousnav" aria-label="Dans cet onglet"><a class="chip" href="#glossaire">Glossaire</a><a class="chip" href="#limites">Limites des données</a><a class="chip" href="#sources">Sources</a></nav>
+</div>
+
+<section class="bloc col" id="glossaire" aria-labelledby="t-gloss">
+  <h3 id="t-gloss" style="margin-top:0">Glossaire</h3>
+  <dl class="gloss">
+    <dt>SIRENE</dt><dd>Le répertoire officiel des entreprises et de leurs établissements, tenu par l'INSEE. Chaque commerce y est enregistré avec son code d'activité, son adresse et ses dates d'ouverture et de fermeture.</dd>
+    <dt>SIREN, SIRET</dt><dd>Le SIREN identifie une entreprise (9 chiffres). Le SIRET identifie un lieu d'activité (14 chiffres) ; une entreprise peut en avoir plusieurs.</dd>
+    <dt>Code NAF</dt><dd>Le code d'activité principale, déclaré par l'entreprise : 56.10C pour la restauration rapide, par exemple. Déclaré, il peut être approximatif.</dd>
+    <dt>Vitrine</dt><dd>Un commerce ou un service ouvert au public, où le client se déplace. Dans cette étude : les 34 catégories hors vente à distance.</dd>
+    <dt>Entrepreneur individuel</dt><dd>Une personne qui exerce en son nom propre, sans créer de société, y compris en micro-entreprise.</dd>
+    <dt>Micro-entrepreneur (auto-entrepreneur)</dt><dd>Un régime simplifié créé en 2009 : l'immatriculation est facile et les chiffres d'affaires restent petits. Beaucoup d'activités y sont très peu visibles.</dd>
+    <dt>Chaîne, enseigne de réseau, franchise</dt><dd>Une chaîne est une entreprise qui exploite plusieurs établissements. Une enseigne de réseau est un nom partagé par de nombreuses entreprises distinctes, le plus souvent des franchisés.</dd>
+    <dt>Médiane</dt><dd>La valeur du milieu d'une série triée : la moitié des valeurs sont au-dessus, l'autre moitié en dessous. Contrairement à la moyenne, elle n'est pas déformée par une valeur extrême comme celle de Paris.</dd>
+    <dt>Pour 1 000 habitants</dt><dd>Le nombre de commerces divisé par la population, multiplié par 1 000. « 1 pour N » en est l'inverse : le nombre d'habitants par commerce.</dd>
+    <dt>Survie à 3 ans</dt><dd>Part des commerces créés pendant une période qui sont encore ouverts trois ans plus tard. Plus elle est basse, plus le risque est élevé.</dd>
+    <dt>Solde</dt><dd>Les ouvertures moins les fermetures. Positif : la ville gagne plus de commerces qu'elle n'en perd.</dd>
+    <dt>Indice (base 100)</dt><dd>On fixe une année à 100 pour suivre l'évolution : 120 signifie +20 % par rapport à cette année, 80 signifie −20 %.</dd>
+    <dt>Échelle logarithmique</dt><dd>Une échelle où des rapports égaux occupent des distances égales. Doubler et diviser par deux sont à la même distance du point de départ.</dd>
+    <dt>Corrélation (r)</dt><dd>Un nombre entre −1 et 1 qui mesure si deux grandeurs vont dans le même sens : proche de 1, elles montent ensemble ; proche de −1, l'une monte quand l'autre baisse ; proche de 0, aucun lien. Une corrélation ne prouve pas une cause.</dd>
+    <dt>Unité de consommation (UC)</dt><dd>Pour comparer des ménages de tailles différentes : 1 UC pour le premier adulte, 0,5 pour chaque autre personne de 14 ans et plus, 0,3 pour chaque enfant de moins de 14 ans.</dd>
+    <dt>Revenu médian</dt><dd>Le revenu du ménage au milieu : la moitié gagne plus, la moitié moins. Ici, il s'agit du revenu disponible par UC, après impôts et avec les prestations sociales (pour Filosofi).</dd>
+    <dt>Taux de pauvreté</dt><dd>Part des personnes qui vivent avec moins de 60 % du revenu médian de leur territoire. C'est un seuil relatif : il dépend du niveau de vie local.</dd>
+    <dt>RFL et Filosofi</dt><dd>Deux dispositifs de l'INSEE sur les revenus, par commune. Le RFL (revenus fiscaux localisés) couvre 2001 à 2011. Filosofi (fichier localisé social et fiscal) prend le relais de 2012 et inclut les prestations sociales.</dd>
+    <dt>DVF</dt><dd>Demandes de valeurs foncières : l'ensemble des ventes immobilières enregistrées par la DGFiP. Chaque vente est une « mutation ».</dd>
+    <dt>Prix médian du m²</dt><dd>Le prix au mètre carré au milieu des ventes : la moitié des ventes sont plus chères, l'autre moitié moins chères.</dd>
+    <dt>Population légale, recensement</dt><dd>Le chiffre officiel de population d'une commune. Le recensement de l'INSEE (1999, 2009, 2014, 2020) donne la référence ; entre deux recensements, la population est estimée.</dd>
+    <dt>Interpolation</dt><dd>Estimer une valeur entre deux dates connues, en supposant une évolution régulière.</dd>
+    <dt>Lambert 93</dt><dd>Le système de coordonnées officiel en France. Sur la carte, les positions sont en mètres : un point plus à droite est plus à l'est, un point plus haut est plus au nord.</dd>
+    <dt>Statut non diffusé</dt><dd>Adresse masquée par l'INSEE pour des raisons de confidentialité : le commerce est compté, mais pas localisé.</dd>
+  </dl>
+</section>
+<section class="bloc col" id="limites" aria-labelledby="t-limites">
+  <h3 id="t-limites" style="margin-top:0">Ce que la donnée ne dit pas</h3>
+  <ul>
+    <li><strong>Un établissement n'est pas forcément une boutique.</strong> Depuis le régime de l'auto-entrepreneur (2009), beaucoup d'établissements sont un domicile ou un camion. Les séries d'avant et d'après 2009 ne sont donc pas strictement comparables.</li>
+    <li><strong>Avant 2008, les commerces fermés manquent.</strong> En 2008, l'INSEE a changé de nomenclature d'activité (NAF rév. 2). Les commerces fermés avant cette date ont gardé leur ancien code et ne sont pas rattachés aux catégories de l'étude : aucune fermeture n'est connue avant 2008, et le nombre de commerces des années 2000 à 2007 est sous-estimé. Les comparaisons entre villes restent valables, car toutes sont touchées de la même façon ; les évolutions depuis 2000 sont, elles, à prendre avec prudence.</li>
+    <li><strong>Le code d'activité est déclaratif et grossier.</strong> Un barbier et un coiffeur partagent le code <span class="num">96.02A</span>, un kebab et un burger le code <span class="num">56.10C</span>.</li>
+    <li><strong>Les fermetures sont enregistrées avec retard</strong> : les années les plus récentes sont à lire avec prudence.</li>
+    <li><strong>La population varie peu d'une source à l'autre</strong> : recensements de 1999, 2009, 2014 et 2020, estimations annuelles de 2015 à 2021, puis populations légales. Entre deux dates, elle est interpolée.</li>
+    <li><strong>Les revenus changent de source en 2012</strong> : RFL jusqu'en 2011, Filosofi de 2012 à 2021. Le raccord donne une tendance, pas une mesure exacte.</li>
+    <li><strong>Strasbourg et Metz n'ont pas de prix</strong> : l'Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle) n'est pas publiée dans DVF. Les prix portent sur les ventes d'un seul appartement. Pour les locaux commerciaux (outil « Où ouvrir ? »), on prend les ventes d'un seul local commercial, sans logement, de 2021 à 2025 réunies : c'est un prix d'achat, pas un loyer, et il mélange boutiques de centre-ville et locaux de périphérie.</li>
+    <li><strong>Aucune donnée ici ne mesure l'activité réelle</strong> : chiffre d'affaires, fréquentation, vitrines vides.</li>
+    <li><strong>Les zones de l'outil « Où ouvrir ? » sont volontairement imprécises</strong> : les commerces sont regroupés par carreaux de 200 m, pour ne publier l'adresse d'aucun entrepreneur individuel, et chaque zone est nommée par sa rue la plus commerçante. Les distances aux concurrents sont approchées, à une centaine de mètres près.</li>
+    <li><strong>Date des données</strong> : toutes les données SIRENE viennent du fichier du 1<sup>er</sup> mai 2026. Les fermetures sont souvent déclarées avec retard : le nombre de commerces au 1<sup>er</sup> janvier 2026 est donc sans doute un peu surestimé, de la même façon dans toutes les villes.</li>
+  </ul>
+  <h3>L'étude qu'il faudrait payer</h3>
+  <p>Pour transformer une piste de l'outil « Où ouvrir ? » en décision d'investissement, il manque la demande. Il faudrait commander une enquête auprès d'environ 400 Clermontois sur leurs achats alimentaires spécialisés (où, combien, ce qui manque), de l'ordre de 5 000 à 10 000 € auprès d'un institut, et un relevé de terrain des locaux vacants du centre-ville. Ces montants sont des ordres de grandeur, à confirmer par devis.</p>
+</section>
+<section class="bloc col" id="sources" aria-labelledby="t-sources">
+  <h3 id="t-sources" style="margin-top:0">Sources</h3>
+  <ul class="sources">
+    <li>INSEE, base SIRENE, fichiers StockEtablissement et StockUniteLegale au 1er mai 2026, format parquet — <a href="https://www.data.gouv.fr/fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/">data.gouv.fr</a>. Licence ouverte Etalab 2.0.</li>
+    <li>INSEE, populations légales des communes, via <a href="https://geo.api.gouv.fr/">geo.api.gouv.fr</a>, consulté le 23/10/2026.</li>
+    <li>INSEE, séries historiques de la population des communes (recensements 1968 à 2020), base-cc-serie-historique-2020 au format CSV — <a href="https://www.insee.fr/fr/statistiques/7632565">insee.fr</a>, téléchargé le 23/10/2026.</li>
+    <li>INSEE, Filosofi et recensement depuis 2015 (population annuelle, revenu médian, taux de pauvreté, 2015-2021), fichier donnees-insee-olap.parquet — <a href="https://www.data.gouv.fr/fr/datasets/recensement-de-la-population-communal-et-filosofi-depuis-2015-france-metropolitaine/">data.gouv.fr</a>, téléchargé le 23/10/2026.</li>
+    <li>INSEE, revenus fiscaux localisés des ménages (RFL), fichiers communes RFDU, feuille D_UC, revenus 2001 à 2011 — pages <a href="https://www.insee.fr/fr/statistiques/1893279">1893279</a> à <a href="https://www.insee.fr/fr/statistiques/1893301">1893301</a>, téléchargés le 23/10/2026. Pour 2008, la version « nouveau champ MDS » est la seule disponible.</li>
+    <li>INSEE, Revenus et pauvreté des ménages (Filosofi), 2012 à 2016, fichiers « tous les niveaux géographiques » et bases communes — pages <a href="https://www.insee.fr/fr/statistiques/1895078">1895078</a>, <a href="https://www.insee.fr/fr/statistiques/2388572">2388572</a>, <a href="https://www.insee.fr/fr/statistiques/3126432">3126432</a>, <a href="https://www.insee.fr/fr/statistiques/3560121">3560121</a>, <a href="https://insee.fr/fr/statistiques/4190004">4190004</a>, téléchargés le 23/10/2026.</li>
+    <li>DGFiP, demandes de valeurs foncières (DVF), ventes 2021 à 2025 par département, via geo-dvf — <a href="https://files.data.gouv.fr/geo-dvf/latest/csv/">files.data.gouv.fr</a>, téléchargés le 23/10/2026. DVF ne couvre pas le Bas-Rhin.</li>
+    <li>IGN, BD TOPO (tronçons de route d'importance 1 à 3 et limites communales), via le service WFS de la Géoplateforme — <a href="https://geoservices.ign.fr/bdtopo">geoservices.ign.fr</a>, consulté le 28/11/2026. Licence ouverte Etalab 2.0. Sert uniquement au fond de plan des petites cartes.</li>
+    <li>INSEE, Filosofi 2021, revenus disponibles par quartier (IRIS), et IGN, contours IRIS (Géoplateforme) — <a href="https://www.insee.fr/fr/statistiques/8229323">insee.fr</a>, consulté le 28/11/2026. Sert à situer le revenu des habitants autour des zones de l'outil « Où ouvrir ? ».</li>
+    <li>Nomenclature d'activités française NAF rév. 2, INSEE.</li>
+  </ul>
+  <p style="font-size:0.9rem;color:var(--muted)">Traitement : Python et DuckDB (<code>scripts/</code>), graphiques : Observable Plot et D3 (hébergés avec la page). Code et textes (lectures des graphiques, textes explicatifs) rédigés avec l'assistance de Claude (Anthropic), un outil d'intelligence artificielle générative, puis relus et validés par les auteurs de l'étude, qui en assument le contenu.</p>
+  <p style="font-size:0.9rem;color:var(--muted)"><strong>Données personnelles.</strong> SIRENE contient des données personnelles sur les entrepreneurs individuels (nom, adresse, qui est souvent celle du domicile). Ce site n'en publie aucune : seulement des comptages par ville et par catégorie, et, pour les zones de l'outil « Où ouvrir ? », par carreau de 200 m. Aucun nom, aucune adresse et aucune position exacte ne sont diffusés. Les établissements dont l'entrepreneur s'est opposé à la diffusion auprès de l'INSEE ne sont pas localisés. Les données sont celles du 1<sup>er</sup> mai 2026 ; elles seront retirées ou mises à jour si la page reste en ligne. Les polices et les bibliothèques de graphiques sont hébergées avec la page : la consulter n'envoie aucune donnée à Google ni à un autre service tiers.</p>
+</section>
+<nav class="suite" aria-label="Onglets voisins"><a href="#ouvrir">← Où ouvrir ?</a></nav>
+</div>
+</main>
+
+<footer style="margin-inline:auto;max-width:72rem">Smart Data Marketing · M2 MAE · IAE Clermont Auvergne · 2026-2027</footer>
+
+<script src="data/commerces.js"></script>
+<script src="data/zones.js"></script>
+<script src="data/extra.js"></script>
+<script src="data/social.js"></script>
+<script src="data/rfl.js"></script>
+<script src="data/filosofi_hist.js"></script>
+<script src="lib/d3-7.9.0.min.js"></script>
+<script src="lib/plot-0.6.16.umd.min.js"></script>
+<script>
+/* ===================== Données et outils communs ===================== */
+const D = window.DATA, A = D.meta.annees, CLF = "63113";
+const EX = window.EXTRA, SOC = window.SOCIAL, RFL = window.RFL, FILO = window.FILO;
+const VILLES = D.villes.map(v => v.code), GV = VILLES.filter(v => v !== CLF);
+const ORDRE = D.villes.slice().sort((a, b) => b.pop - a.pop).map(v => v.code);
+const NOM = Object.fromEntries(D.villes.map(v => [v.code, v.nom]));
+const POP = Object.fromEntries(D.villes.map(v => [v.code, v.pop]));
+const CAT = Object.fromEntries(D.categories.map(c => [c.id, c]));
+const VITRINES = D.categories.filter(c => c.id !== "vente_distance").map(c => c.id);
+const FAM_VAR = { "Alimentaire": "--f-alim", "Équipement de la personne & loisirs": "--f-equip", "Santé & optique": "--f-sante", "Restauration": "--f-resto", "Services à la personne": "--f-perso", "Services marchands": "--f-marchand", "Hors boutique": "--f-hors" };
+const FAM_COURT = { "Équipement de la personne & loisirs": "Équipement & loisirs" };
+const FAMILLES = [...new Set(D.categories.map(c => c.famille))];
+const i15 = A.indexOf(2015), i26 = A.indexOf(2026);
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const fr = new Intl.NumberFormat("fr-FR");
+const f1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const f2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = x => Math.round(x) === 0 ? "0 %" : (x > 0 ? "+" : "−") + fr.format(Math.abs(Math.round(x))) + " %";
+const stock = (v, c, i) => ((D.stock[v] || {})[c] || [])[i] || 0;
+const mille = (v, c, i) => stock(v, c, i) / POP[v] * 1000;
+const mediane = arr => { const s = arr.filter(Number.isFinite).sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const arrondi = n => n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100;
+const unPour = (v, c, i) => { const n = stock(v, c, i); return n ? "1 pour " + fr.format(arrondi(POP[v] / n)) + " hab." : "aucun"; };
+const court = c => CAT[c].label.split(/,| \(/)[0];
+const rangTxt = r => r === 1 ? "1<sup>re</sup>" : r + "<sup>e</sup>";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const mouvement = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const memo = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const largeur = el => Math.max(300, el.clientWidth);
+const styleBase = t => ({ background: "transparent", color: t.fg, fontFamily: t.font, fontSize: "12px", overflow: "visible" });
+const lecture = (id, html) => { document.getElementById(id).innerHTML = "<strong>Lecture</strong>" + html; };
+function theme() {
+  return { bg: css("--bg"), surface: css("--surface"), fg: css("--fg"), muted: css("--muted"), rule: css("--rule"), clf: css("--clf"), autres: css("--autres"),
+    hausse: css("--hausse"), baisse: css("--baisse"), f_marchand: css("--f-marchand"), fam: Object.fromEntries(FAMILLES.map(f => [f, css(FAM_VAR[f])])), font: css("--f-display") };
+}
+const popA = (v, an) => {
+  const rv = (SOC.rev[v] || {})[an];
+  if (rv && rv.pop) return rv.pop;
+  const r = (SOC.recensement || {})[v] || {};
+  const pts = [[1999, r["1999"]], [2009, r["2009"]], [2014, r["2014"]], [2020, r["2020"]]].filter(p => Number.isFinite(p[1]));
+  for (let k = 0; k < pts.length - 1; k++) {
+    const [a0, p0] = pts[k], [a1, p1] = pts[k + 1];
+    if (an >= a0 && an <= a1) return p0 + (p1 - p0) * (an - a0) / (a1 - a0);
+  }
+  return NaN;
+};
+const revA = v => ((SOC.rev[v] || {})["2021"]) || {};
+const m2A = (v, an = "2025") => (((SOC.immo[v] || {})[an]) || {}).m2;
+const correl = (a, b) => { const ma = d3.mean(a), mb = d3.mean(b); return d3.sum(a, (x, i) => (x - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, x => (x - ma) ** 2) * d3.sum(b, x => (x - mb) ** 2)); };
+const sansParis = (r, rs) => Math.abs(rs) < 0.5 * Math.abs(r)
+  ? "Sans Paris, la corrélation tombe à r = " + f2.format(rs) + " : c'est surtout Paris qui porte ce lien."
+  : "Sans Paris, elle reste à r = " + f2.format(rs) + ".";
+const densite26 = v => VITRINES.reduce((s, c) => s + stock(v, c, i26), 0) / POP[v] * 1000;
+
+/* Indicateurs par ville (commerces de vitrine) */
+const IND = Object.fromEntries(VILLES.map(v => {
+  const t15 = VITRINES.reduce((s, c) => s + stock(v, c, i15), 0), t26 = VITRINES.reduce((s, c) => s + stock(v, c, i26), 0);
+  const p = D.proprio["2026"][v] || {}; let tot = 0, ch = 0, ei = 0;
+  for (const c of VITRINES) if (p[c]) { tot += p[c].total; ch += p[c].chaine + p[c].franchise; ei += p[c].ei; }
+  const s = D.survie3[v] || {}; let cr = 0, vi = 0;
+  for (const c of VITRINES) if (s[c]) { cr += s[c].crees; vi += s[c].vivants; }
+  return [v, { dens: t26 / POP[v] * 1000, evo: (t26 / t15 - 1) * 100, chaine: ch / tot * 100, ei: ei / tot * 100, survie: vi / cr * 100 }];
+}));
+
+
+/* Ville choisie par le lecteur (onglet « Votre ville ») : Clermont par défaut */
+let VSEL = VILLES.includes(memo.get("vitrines-ville")) ? memo.get("vitrines-ville") : CLF;
+const autres = (v = VSEL) => VILLES.filter(x => x !== v);
+const aV = v => /^Le /.test(NOM[v]) ? "au " + NOM[v].slice(3) : /^Les /.test(NOM[v]) ? "aux " + NOM[v].slice(4) : "à " + NOM[v];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const NV = VILLES.length, NA = NV - 1;
+/* Profil commercial de chaque ville (écart à la médiane, catégorie par catégorie) pour les villes jumelles */
+const PROFILS = (() => {
+  const med = Object.fromEntries(VITRINES.map(c => [c, mediane(VILLES.map(v => mille(v, c, i26)))]));
+  return Object.fromEntries(VILLES.map(v => [v, VITRINES.map(c => Math.log((mille(v, c, i26) + 1e-3) / (med[c] + 1e-3)))]));
+})();
+
+/* ===================== Vue d'ensemble ===================== */
+function dessinerKpis() {
+  const T26 = VILLES.reduce((s, v) => s + VITRINES.reduce((s2, c) => s2 + stock(v, c, i26), 0), 0);
+  const T15 = VILLES.reduce((s, v) => s + VITRINES.reduce((s2, c) => s2 + stock(v, c, i15), 0), 0);
+  const POP_T = VILLES.reduce((s, v) => s + POP[v], 0);
+  let tot = 0, ch = 0;
+  for (const v of VILLES) { const p = D.proprio["2026"][v] || {}; for (const c of VITRINES) if (p[c]) { tot += p[c].total; ch += p[c].chaine + p[c].franchise; } }
+  const medRev = mediane(VILLES.map(v => revA(v).med)), medM2 = mediane(VILLES.map(v => m2A(v)));
+  const kpis = [
+    { v: fr.format(T26), c: "", t: `commerces de vitrine ouverts dans les ${NV} villes au 1<sup>er</sup> janvier 2026` },
+    { v: pct((T26 / T15 - 1) * 100), c: T26 >= T15 ? "h" : "b", t: "d'évolution du nombre de commerces de vitrine depuis 2015" },
+    { v: fr.format(POP_T), c: "c", t: `habitants dans les ${NV} villes (populations légales)` },
+    { v: fr.format(Math.round(medRev)) + " €", c: "", t: "revenu médian par unité de consommation en 2021, dans la ville médiane" },
+    { v: fr.format(Math.round(medM2)) + " €", c: "", t: "le m² d'un appartement en 2025, dans la ville médiane (villes couvertes par DVF)" },
+    { v: f1.format(ch / tot * 100) + " %", c: "", t: "des commerces de vitrine appartiennent à une chaîne ou à un réseau" },
+  ];
+  document.getElementById("g-kpis").replaceChildren(...kpis.map(k => {
+    const d = document.createElement("div"); d.className = "constat";
+    d.innerHTML = `<b class="${k.c}">${k.v}</b><span>${k.t}</span>`;
+    return d;
+  }));
+}
+
+function tableauVilles() {
+  document.getElementById("t-villes-b").innerHTML = [...VILLES].sort((a, b) => POP[b] - POP[a]).map(v => {
+    const T26 = VITRINES.reduce((s, c) => s + stock(v, c, i26), 0), T15 = VITRINES.reduce((s, c) => s + stock(v, c, i15), 0);
+    const r = revA(v), m = m2A(v);
+    return `<tr><td>${NOM[v]}</td><td class="n">${fr.format(POP[v])}</td><td class="n">${r.med ? fr.format(r.med) + " €" : "–"}</td><td class="n">${r.pauv != null ? r.pauv + " %" : "–"}</td><td class="n">${m ? fr.format(m) + " €" : "–"}</td><td class="n">${f1.format(T26 / POP[v] * 1000)}</td><td class="n">${pct((T26 / T15 - 1) * 100)}</td></tr>`;
+  }).join("");
+}
+
+function grapheHistoire(t) {
+  const ans = A.filter(a => a >= 2000 && a <= 2021);
+  const par = Object.fromEntries(VILLES.map(v => [v, ans.map(an => VITRINES.reduce((s, c) => s + stock(v, c, A.indexOf(an)), 0) / popA(v, an) * 1000)]));
+  const hl = HSEL.value;
+  const lignes = VILLES.flatMap(v => ans.map((an, i) => ({ an, d: par[v][i], v, nom: NOM[v] })));
+  const med = ans.map((an, i) => ({ an, d: mediane(VILLES.map(v => par[v][i])), nom: "Ville médiane" }));
+  const fin = [...(hl ? [{ an: 2021, d: par[hl][ans.length - 1], nom: NOM[hl], c: t.clf }] : []), { an: 2021, d: med[med.length - 1].d, nom: "Ville médiane", c: t.fg }];
+  if (fin.length === 2) {
+    const ecart = Math.max(...VILLES.map(v => par[v][ans.length - 1])) * 0.045, [a, b] = fin;
+    if (Math.abs(a.d - b.d) < ecart) { const m = (a.d + b.d) / 2, haut = a.d >= b.d ? a : b, bas = haut === a ? b : a; haut.ly = m + ecart / 2; bas.ly = m - ecart / 2; }
+  }
+  fin.forEach(f => { f.ly = f.ly ?? f.d; });
+  const el = document.getElementById("g-hist");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: 360, marginLeft: 60, marginRight: 110, marginBottom: 44, style: styleBase(t),
+    x: { label: "Année", ticks: ans.filter(a => largeur(el) < 560 ? a % 5 === 0 : a % 3 === 0 || a === 2021), tickFormat: d => String(d) },
+    y: { label: "Commerces pour 1 000 habitants", grid: true },
+    marks: [
+      Plot.line(lignes.filter(d => d.v !== hl), { x: "an", y: "d", z: "v", stroke: t.autres, strokeWidth: 1.2, strokeOpacity: hl ? 0.45 : 0.8 }),
+      Plot.line(med, { x: "an", y: "d", stroke: t.fg, strokeWidth: 3 }),
+      ...(hl ? [Plot.line(lignes.filter(d => d.v === hl), { x: "an", y: "d", stroke: t.clf, strokeWidth: 3.5 })] : []),
+      Plot.text(fin, { x: "an", y: "ly", text: "nom", fill: "c", dx: 8, textAnchor: "start", fontSize: 11 }),
+      Plot.tip([...lignes, ...med], Plot.pointer({ x: "an", y: "d", title: d => `${d.nom}\n${d.an} : ${f1.format(d.d)} commerces pour 1 000 hab.` })),
+    ],
+  }));
+  const fv = VILLES.map(v => ({ v, d: par[v][ans.length - 1] })).sort((a, b) => b.d - a.d);
+  lecture("lecture-hist", `<b>À retenir :</b> dans la ville médiane, on passe de ${f1.format(med[0].d)} à ${f1.format(med[med.length - 1].d)} commerces de vitrine pour 1 000 habitants entre 2000 et 2021. En 2021, la densité va de ${f1.format(fv[fv.length - 1].d)} (${NOM[fv[fv.length - 1].v]}) à ${f1.format(fv[0].d)} (${NOM[fv[0].v]}). Le trait noir épais est la ville médiane, chaque trait gris une ville : passez la souris sur le graphique pour voir le nom de la ville la plus proche, ou choisissez une ville à mettre en évidence en bleu. Une partie de la hausse vient du régime de l'auto-entrepreneur, créé en 2009 : voir les Annexes.`);
+}
+
+function grapheHistoireVille(t) {
+  const ans = A.filter(a => a >= 2000 && a <= 2021);
+  const par = Object.fromEntries(VILLES.map(v => [v, ans.map(an => VITRINES.reduce((s, c) => s + stock(v, c, A.indexOf(an)), 0) / popA(v, an) * 1000)]));
+  const lab = [NOM[VSEL], `Médiane des ${NA} autres villes`];
+  const rows = [
+    ...ans.map((an, i) => ({ an, d: par[VSEL][i], s: lab[0] })),
+    ...ans.map((an, i) => ({ an, d: mediane(autres().map(v => par[v][i])), s: lab[1] })),
+  ].filter(d => Number.isFinite(d.d));
+  const el = document.getElementById("g-hist-v");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: 300, marginLeft: 60, marginBottom: 44, style: styleBase(t),
+    x: { label: "Année", ticks: ans.filter(a => largeur(el) < 560 ? a % 5 === 0 : a % 3 === 0 || a === 2021), tickFormat: d => String(d) },
+    y: { label: "Commerces pour 1 000 habitants", grid: true },
+    color: { domain: lab, range: [t.clf, t.autres], legend: true },
+    marks: [
+      Plot.line(rows, { x: "an", y: "d", stroke: "s", strokeWidth: 2.5 }),
+      Plot.dot(rows, { x: "an", y: "d", fill: "s", r: 2.5, title: d => `${d.an} · ${d.s} : ${f1.format(d.d)}` }),
+    ],
+  }));
+  const c0 = par[VSEL][0], c1 = par[VSEL][ans.length - 1];
+  const m0 = mediane(autres().map(v => par[v][0])), m1 = mediane(autres().map(v => par[v][ans.length - 1]));
+  const nom = NOM[VSEL];
+  const sens = c1 >= m1 ? (c0 >= m0 ? `${nom} reste au-dessus de la médiane` : `${nom} est passée au-dessus de la médiane`) : (c0 < m0 ? `${nom} reste en dessous de la médiane` : `${nom} est passée en dessous de la médiane`);
+  lecture("lecture-hist-v", `<b>À retenir :</b> en 2000, ${nom} comptait ${f1.format(c0)} commerces de vitrine pour 1 000 habitants, contre ${f1.format(m0)} dans la médiane des ${NA} autres villes. En 2021, c'est ${f1.format(c1)} contre ${f1.format(m1)} : ${sens}. Voir la limite sur l'auto-entrepreneur (2009) dans les Annexes.`);
+}
+
+function kpisVille() {
+  const v = VSEL, r = revA(v), m = m2A(v), AU = autres();
+  const rang = k => [...VILLES].sort((a, b) => IND[b][k] - IND[a][k]).indexOf(v) + 1;
+  const medR = mediane(AU.map(x => revA(x).med)), medM = mediane(AU.map(x => m2A(x)));
+  const k = [
+    { v: fr.format(POP[v]), c: "c", t: "habitants (population légale)" },
+    { v: f1.format(IND[v].dens), c: "", t: `commerces de vitrine pour 1 000 habitants : ${rangTxt(rang("dens"))} sur ${NV}. Médiane des autres villes : ${f1.format(mediane(AU.map(x => IND[x].dens)))}.` },
+    { v: pct(IND[v].evo), c: IND[v].evo >= 0 ? "h" : "b", t: `d'évolution du nombre de commerces depuis 2015. Médiane des autres villes : ${pct(mediane(AU.map(x => IND[x].evo)))}.` },
+    { v: r.med ? fr.format(r.med) + " €" : "–", c: "", t: `revenu médian par unité de consommation en 2021. Médiane des autres villes : ${fr.format(Math.round(medR))} €.` },
+    m ? { v: fr.format(m) + " €", c: "", t: `le m² d'un appartement en 2025. Médiane des autres villes : ${fr.format(Math.round(medM))} €.` }
+      : { v: "–", c: "", t: "prix du m² non disponible : le département n'est pas publié dans DVF." },
+    { v: f1.format(IND[v].chaine) + " %", c: "", t: `des commerces en chaîne ou en réseau. Médiane des autres villes : ${f1.format(mediane(AU.map(x => IND[x].chaine)))} %.` },
+  ];
+  document.getElementById("g-kpis-v").replaceChildren(...k.map(x => {
+    const d = document.createElement("div"); d.className = "constat";
+    d.innerHTML = `<b class="${x.c}">${x.v}</b><span>${x.t}</span>`;
+    return d;
+  }));
+}
+
+/* ===================== Les grandes villes ===================== */
+const HSEL = document.getElementById("h-sel");
+for (const v of [...VILLES].sort((a, b) => NOM[a].localeCompare(NOM[b], "fr"))) HSEL.append(new Option(NOM[v], v));
+HSEL.addEventListener("change", () => grapheHistoire(theme()));
+const SVILLE = document.getElementById("s-ville");
+for (const v of [...VILLES].sort((a, b) => NOM[a].localeCompare(NOM[b], "fr"))) SVILLE.append(new Option(NOM[v], v));
+SVILLE.addEventListener("change", () => grapheSurvie(theme()));
+const METRIQUES = [
+  { id: "dens", label: "Commerces pour 1 000 habitants", fmt: x => f1.format(x),
+    def: "le nombre de commerces de vitrine pour 1 000 habitants au 1<sup>er</sup> janvier 2026. Plus il est élevé, plus l'offre est abondante, et plus la concurrence est forte." },
+  { id: "evo", label: "Évolution du nombre de commerces, 2015-2026 (%)", fmt: x => pct(x),
+    def: "la variation du nombre de commerces de vitrine entre le 1<sup>er</sup> janvier 2015 et le 1<sup>er</sup> janvier 2026. +20 % veut dire 20 commerces de plus pour 100 qui existaient en 2015." },
+  { id: "chaine", label: "Part des commerces en chaîne ou réseau (%)", fmt: x => f1.format(x) + " %",
+    def: "sur 100 commerces, combien appartiennent à une <b>chaîne</b> (une même entreprise qui exploite au moins 5 commerces en France, comme les grandes enseignes de distribution) ou à un <b>réseau</b> (une même enseigne portée par au moins 15 entreprises différentes, le plus souvent des franchisés). Les autres sont des commerces indépendants." },
+  { id: "ei", label: "Part des entrepreneurs individuels (%)", fmt: x => f1.format(x) + " %",
+    def: "sur 100 commerces, combien sont tenus par une personne en son nom propre (souvent en micro-entreprise), plutôt que par une société (SARL, SAS…). Une part élevée signale beaucoup de petits commerces indépendants." },
+  { id: "survie", label: "Survie à 3 ans (%)", fmt: x => f1.format(x) + " %",
+    def: "sur 100 commerces créés entre 2015 et 2021, combien sont encore ouverts trois ans après leur création. Un taux bas signale un marché risqué pour un nouvel arrivant." },
+];
+let metrique = "dens";
+const boiteM = document.getElementById("gv-metriques");
+for (const m of METRIQUES) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = m.label; b.dataset.m = m.id;
+  b.setAttribute("aria-pressed", m.id === metrique);
+  b.addEventListener("click", () => { metrique = m.id; boiteM.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === metrique)); grapheClassement(theme()); });
+  boiteM.append(b);
+}
+function grapheClassement(t) {
+  const m = METRIQUES.find(x => x.id === metrique);
+  document.getElementById("m-explication").innerHTML = `<b>${m.label.replace(/ \(%\)$/, "")}</b> : ${m.def}`;
+  const rows = VILLES.map(v => ({ v, nom: NOM[v], x: IND[v][metrique] })).sort((a, b) => b.x - a.x);
+  const el = document.getElementById("g-classement");
+  const lo = Math.min(0, ...rows.map(r => r.x));
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: rows.length * 30 + 50, marginLeft: 125, marginRight: 75, style: styleBase(t),
+    x: { label: m.label, grid: true, nice: true, domain: [lo, Math.max(...rows.map(r => r.x)) * 1.08], tickFormat: d => metrique === "evo" ? pct(d) : fr.format(d) },
+    y: { label: null, domain: rows.map(r => r.nom), tickSize: 0 },
+    marks: [
+      Plot.barX(rows, { x: "x", y: "nom", fill: t.autres, insetTop: 4, insetBottom: 4 }),
+      Plot.text(rows, { x: "x", y: "nom", text: r => m.fmt(r.x), dx: 6, textAnchor: "start", fill: t.fg, fontSize: 11.5 }),
+      Plot.ruleX([0], { stroke: t.muted }),
+    ],
+  }));
+  const med = mediane(VILLES.map(v => IND[v][metrique])), dern = rows[rows.length - 1];
+  lecture("lecture-classement", `<b>À retenir :</b> en tête, ${rows[0].nom} (${m.fmt(rows[0].x)}) ; en dernier, ${dern.nom} (${m.fmt(dern.x)}). La ville médiane est à ${m.fmt(med)}. Le bon indicateur dépend de la question : concurrence (densité), dynamisme (évolution), risque (survie à 3 ans). Pour situer une ville en particulier, voir l'onglet « Votre ville ».`);
+}
+
+/* Tendances : grille ville × catégorie, avec choix de période */
+const GROUPES = [`En hausse dans les ${VILLES.length} villes`, "Évolution contrastée", `En baisse dans les ${VILLES.length} villes`];
+const ENSEMBLE = "Ensemble";
+const TDEB = document.getElementById("t-deb"), TFIN = document.getElementById("t-fin");
+for (const an of A) { TDEB.append(new Option(an, an)); TFIN.append(new Option(an, an)); }
+TDEB.value = 2015; TFIN.value = 2026;
+for (const s of [TDEB, TFIN]) s.addEventListener("change", () => {
+  if (+TDEB.value >= +TFIN.value) (s === TDEB ? TFIN : TDEB).value = s === TDEB ? Math.min(2026, +TDEB.value + 1) : Math.max(2000, +TFIN.value - 1);
+  grapheTendances(theme());
+});
+function grapheTendances(t) {
+  const deb = +TDEB.value, fin = +TFIN.value, id = A.indexOf(deb), jf = A.indexOf(fin);
+  const lignes = VITRINES.map(c => {
+    const up = VILLES.filter(v => stock(v, c, id) && stock(v, c, jf) > stock(v, c, id)).length;
+    const down = VILLES.filter(v => stock(v, c, id) && stock(v, c, jf) <= stock(v, c, id)).length;
+    const ta = VILLES.reduce((s, v) => s + stock(v, c, id), 0), tb = VILLES.reduce((s, v) => s + stock(v, c, jf), 0);
+    return { c, nom: court(c), groupe: up === NV ? GROUPES[0] : down === NV ? GROUPES[2] : GROUPES[1], evo: ta ? (tb / ta - 1) * 100 : NaN };
+  }).sort((a, b) => b.evo - a.evo);
+  const choisis = new Set(GROUPES.flatMap((g, j) => {
+    const l = lignes.filter(x => x.groupe === g);
+    if (PLUS.tend) return l.map(x => x.c);
+    if (j === 2) return l.slice(-PAR_GROUPE).map(x => x.c);
+    if (j === 1) return [...l].sort((a, b) => Math.abs(b.evo) - Math.abs(a.evo)).slice(0, PAR_GROUPE).map(x => x.c);
+    return l.slice(0, PAR_GROUPE).map(x => x.c);
+  }));
+  const vues = lignes.filter(l => choisis.has(l.c));
+  majBouton("tend-plus", PLUS.tend, lignes.length, vues.length);
+  const cells = [];
+  for (const l of vues) {
+    for (const v of ORDRE) { const a = stock(v, l.c, id), b = stock(v, l.c, jf); cells.push({ cat: l.nom, groupe: l.groupe, col: NOM[v], evo: a ? (b / a - 1) * 100 : NaN }); }
+    cells.push({ cat: l.nom, groupe: l.groupe, col: ENSEMBLE, evo: l.evo, total: true });
+  }
+  const k = e => Number.isFinite(e) ? Math.min(1, Math.abs(Math.log2(1 + e / 100))) : 0;
+  const ensPlus = t.clf, ensMoins = t.clf;
+  const couleur = d => !Number.isFinite(d.evo) ? t.rule
+    : d3.interpolateRgb(t.surface, d.total ? (d.evo >= 0 ? ensPlus : ensMoins) : (d.evo >= 0 ? t.hausse : t.baisse))(0.15 + 0.85 * k(d.evo));
+  const echantillon = e => couleur({ evo: e });
+  document.getElementById("leg-tendances").innerHTML = `<span class="titre">Chaque chiffre = évolution du nombre de commerces entre ${deb} et ${fin}, en %</span>
+    <span class="echelle"><span class="barre-c" style="background:linear-gradient(90deg,${[-50, -30, -10, 0, 20, 50, 100].map(echantillon).join(",")})"></span><span>−50 % ou moins</span><span>0</span><span>+100 % ou plus</span></span>
+    <span class="ex"><b style="background:${echantillon(25)}">+25</b>25 % de commerces en plus</span>
+    <span class="ex"><b style="background:${echantillon(-20)}">−20</b>20 % en moins</span>
+    <span class="ex"><b style="background:${t.rule}">–</b>aucun commerce en ${deb}</span>
+    <span class="ex"><b style="background:${couleur({ evo: 40, total: true })}">Ensemble</b>colonne bleue : les ${NV} villes réunies</span>`;
+  const entetes = GROUPES.map((g, j) => { const n = lignes.filter(l => l.groupe === g).length, nv = vues.filter(l => l.groupe === g).length;
+    return { cle: "§" + j, texte: `${g.toUpperCase()} (${nv < n ? nv + " sur " + n : n})` }; });
+  const domaineY = GROUPES.flatMap((g, j) => [entetes[j].cle, ...vues.filter(l => l.groupe === g).map(l => l.nom)]);
+  const el = document.getElementById("g-tendances");
+  el.replaceChildren(Plot.plot({
+    width: Math.max(largeur(el), 244 + (NV + 1) * 36), height: domaineY.length * 21 + 90, marginLeft: 200, marginTop: 70, marginBottom: 44, marginRight: 44,
+    style: styleBase(t),
+    x: { label: "Ville", domain: [...ORDRE.map(v => NOM[v]), ENSEMBLE], axis: "top", tickRotate: -35, tickSize: 0, padding: 0.06 },
+    y: { label: null, domain: domaineY, tickSize: 0, padding: 0.08, tickFormat: d => d.startsWith("§") ? "" : d },
+    marks: [
+      Plot.cell(cells, { x: "col", y: "cat", fill: couleur, rx: 3,
+        title: d => d.total ? `${d.cat}, ${NV} villes ensemble : ${pct(d.evo)}` : `${d.col} · ${d.cat} : ${pct(d.evo)}` }),
+      Plot.text(cells, { x: "col", y: "cat", text: d => !Number.isFinite(d.evo) ? "–" : Math.round(d.evo) === 0 ? "0" : (d.evo > 0 ? "+" : "−") + Math.abs(Math.round(d.evo)),
+        fill: d => k(d.evo) > 0.55 ? t.surface : t.fg, fontSize: 10, fontWeight: d => d.total ? 700 : 400 }),
+      Plot.text(entetes, { y: "cle", frameAnchor: "left", dx: -190, textAnchor: "start", text: "texte", fill: t.fg, fontWeight: 800, fontSize: 11 }),
+    ],
+  }));
+  const hausses = lignes.filter(l => l.groupe === GROUPES[0]), baisses = lignes.filter(l => l.groupe === GROUPES[2]);
+  lecture("lecture-tendances", `<b>À retenir :</b> entre ${deb} et ${fin}, ${hausses.length} catégories progressent dans les ${NV} villes et ${baisses.length} reculent partout${baisses.length ? " : " + baisses.map(l => l.nom.toLowerCase()).join(", ") : ""}. Lire la grille : une ligne par catégorie, une colonne par ville, et le chiffre est l'évolution en %. Vert = hausse, rouge = baisse ; plus la couleur est foncée, plus le changement est fort. La dernière colonne donne l'ensemble des ${NV} villes.`);
+}
+
+/* Revenu médian : RFL puis Filosofi, et pauvreté */
+function grapheRFL(t) {
+  const el = document.getElementById("g-rfl");
+  const ans = [...Array(21)].map((_, k) => 2001 + k);
+  const valeur = (v, an) => an <= 2011 ? (RFL.med[v] || {})[an] : an <= 2016 ? (FILO.med[v] || {})[an] : (((SOC.rev[v] || {})[an]) || {}).med;
+  const pauv = (v, an) => an <= 2016 ? (FILO.pauv[v] || {})[an] : (((SOC.rev[v] || {})[an]) || {}).pauv;
+  const rows = [];
+  for (const an of ans) {
+    const src = an <= 2011 ? "RFL" : "Filosofi";
+    if (Number.isFinite(valeur(VSEL, an))) rows.push({ an, m: valeur(VSEL, an), s: NOM[VSEL], src });
+    rows.push({ an, m: mediane(autres().map(v => valeur(v, an))), s: `Médiane des ${NA} autres villes`, src });
+  }
+  const rfl = rows.filter(d => d.src === "RFL"), fil = rows.filter(d => d.src === "Filosofi");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: 320, marginLeft: 75, marginBottom: 44, style: styleBase(t),
+    x: { label: "Année", ticks: largeur(el) < 560 ? [2001, 2006, 2011, 2016, 2021] : [2001, 2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2019, 2021], tickFormat: d => String(d) },
+    y: { label: "Revenu médian par unité de consommation (€ par an)", grid: true, tickFormat: d => fr.format(d) },
+    color: { domain: [NOM[VSEL], `Médiane des ${NA} autres villes`], range: [t.clf, t.autres], legend: true },
+    marks: [
+      Plot.line(rfl, { x: "an", y: "m", z: "s", stroke: "s", strokeWidth: 2.5 }),
+      Plot.line(fil, { x: "an", y: "m", z: "s", stroke: "s", strokeWidth: 2.5, strokeDasharray: "5 4" }),
+      Plot.ruleX([2011.5], { stroke: t.muted, strokeOpacity: 0.6 }),
+      Plot.text(["changement de source"], { x: 2011.5, frameAnchor: "top", dy: 2, textAnchor: "middle", fill: t.muted, fontSize: 10, stroke: t.surface, strokeWidth: 3, paintOrder: "stroke" }),
+      Plot.link([NOM[VSEL], `Médiane des ${NA} autres villes`].map(s => ({ s, a: rfl.find(d => d.s === s && d.an === 2011), b: fil.find(d => d.s === s && d.an === 2012) })).filter(d => d.a && d.b),
+        { x1: d => d.a.an, y1: d => d.a.m, x2: d => d.b.an, y2: d => d.b.m, stroke: "s", strokeWidth: 1.5, strokeDasharray: "1 3" }),
+      Plot.dot(rows, { x: "an", y: "m", fill: "s", r: 2.5, title: d => `${d.an} · ${d.s} : ${fr.format(Math.round(d.m))} € (${d.src})` }),
+    ],
+  }));
+  const pc = (a, b) => (b / a - 1) * 100;
+  const med = an => mediane(autres().map(v => valeur(v, an)));
+  const q12 = pauv(VSEL, 2012), q21 = pauv(VSEL, 2021), n12 = mediane(autres().map(v => pauv(v, 2012))), n21 = mediane(autres().map(v => pauv(v, 2021)));
+  lecture("lecture-rfl", `<b>À retenir :</b> de 2001 à 2011, le revenu médian progresse de ${pct(pc(valeur(VSEL, 2001), valeur(VSEL, 2011)))} ${aV(VSEL)}, contre ${pct(pc(med(2001), med(2011)))} dans la médiane des autres villes. En trait plein, la source RFL ; en pointillés, Filosofi (2012 à 2021). Entre 2011 et 2012, l'INSEE change de source : Filosofi ajoute les prestations sociales, d'où le petit saut, signalé par le trait vertical. Le taux de pauvreté de ${NOM[VSEL]} passe de ${f1.format(q12)} % à ${f1.format(q21)} % entre 2012 et 2021, contre ${f1.format(n12)} % à ${f1.format(n21)} % pour la médiane. Une « unité de consommation » compte 1 pour le premier adulte, 0,5 pour chaque autre personne de 14 ans et plus, 0,3 pour chaque enfant.`);
+}
+
+/* Revenu et densité : nuage de points avec régression */
+function nuage(id, xf, t, xlabel) {
+  const pts = VILLES.map(v => ({ v, nom: NOM[v], x: xf(v), y: densite26(v) })).filter(p => Number.isFinite(p.x));
+  const el = document.getElementById(id), W = largeur(el), H = 380, mL = 65, mR = 20, mT = 26, mB = 50;
+  const dx = d3.extent(pts, p => p.x), dy = d3.extent(pts, p => p.y);
+  const sx = d3.scaleLinear().domain(dx).nice(), sy = d3.scaleLinear().domain([dy[0] - 1, dy[1] + 1]).nice();
+  const px = x => mL + (x - sx.domain()[0]) / (sx.domain()[1] - sx.domain()[0]) * (W - mL - mR);
+  const py = y => mT + (sy.domain()[1] - y) / (sy.domain()[1] - sy.domain()[0]) * (H - mT - mB);
+  /* Étiquettes : au-dessus, en dessous, à droite ou à gauche du point, là où elles ne chevauchent rien */
+  const pris = pts.map(p => ({ x0: px(p.x) - 8, x1: px(p.x) + 8, y0: py(p.y) - 8, y1: py(p.y) + 8 }));
+  for (const p of [...pts].sort((a, b) => b.y - a.y)) {
+    const lw = p.nom.length * 6.2, x = px(p.x), y = py(p.y);
+    const pos = [{ c: "h", x0: x - lw / 2, x1: x + lw / 2, y0: y - 20, y1: y - 7 }, { c: "b", x0: x - lw / 2, x1: x + lw / 2, y0: y + 8, y1: y + 21 },
+      { c: "d", x0: x + 10, x1: x + 10 + lw, y0: y - 7, y1: y + 7 }, { c: "g", x0: x - 10 - lw, x1: x - 10, y0: y - 7, y1: y + 7 }];
+    const libre = q => q.x0 > mL - 2 && q.x1 < W && q.y0 > 0 && q.y1 < H - mB + 10 && !pris.some(o => q.x0 < o.x1 && q.x1 > o.x0 && q.y0 < o.y1 && q.y1 > o.y0);
+    const ok = pos.find(libre) || (W < 600 ? null : pos.find(q => q.x0 > 0 && q.x1 < W) || pos[0]);
+    p.pos = ok ? ok.c : null; if (ok) pris.push(ok);
+  }
+  const lab = [["h", { dy: -13 }], ["b", { dy: 15 }], ["d", { dx: 10, textAnchor: "start" }], ["g", { dx: -10, textAnchor: "end" }]];
+  el.replaceChildren(Plot.plot({
+    width: W, height: H, marginLeft: mL, marginRight: mR, marginTop: mT, marginBottom: mB, style: styleBase(t),
+    x: { label: xlabel, grid: true, domain: sx.domain(), tickFormat: d => fr.format(d) },
+    y: { label: "Commerces de vitrine pour 1 000 habitants (2026)", grid: true, domain: sy.domain() },
+    marks: [
+      Plot.linearRegressionY(pts, { x: "x", y: "y", stroke: t.muted, strokeDasharray: "4 3", ci: 0 }),
+      Plot.dot(pts, { x: "x", y: "y", r: 7, fill: t.autres, fillOpacity: 0.85,
+        title: p => `${p.nom} : ${fr.format(p.x)} · ${f1.format(p.y)} pour 1 000 hab.` }),
+      ...lab.map(([c, o]) => Plot.text(pts.filter(p => p.pos === c), { x: "x", y: "y", text: "nom", fill: t.fg, fontSize: 11, ...o })),
+    ],
+  }));
+  const sans = pts.filter(p => p.v !== "75056");
+  return { pts, r: correl(pts.map(p => p.x), pts.map(p => p.y)), rSans: correl(sans.map(p => p.x), sans.map(p => p.y)) };
+}
+function grapheRichesse(t) {
+  const a = nuage("g-richesse", v => revA(v).med, t, "Revenu médian 2021 (€ par unité de consommation)");
+  lecture("lecture-richesse", `<b>À retenir :</b> ${a.r > 0 ? "les villes où le revenu médian est plus élevé ont plus de commerces par habitant" : "les villes où le revenu médian est plus élevé ont moins de commerces par habitant"} (r = <span class="num">${f2.format(a.r)}</span>). ${sansParis(a.r, a.rSans)} Chaque point est une ville ; la droite de tendance résume le lien. Avec ${NV} villes, c'est une piste à vérifier, pas une preuve.`);
+}
+function grapheImmo(t) {
+  const villes = VILLES.filter(v => SOC.immo[v] && m2A(v, "2025"));
+  const ev = v => (m2A(v, "2025") / m2A(v, "2021") - 1) * 100;
+  const rows = villes.map(v => ({ v, nom: NOM[v], p25: m2A(v, "2025"), p21: m2A(v, "2021"), e: ev(v),
+    hist: Object.entries(SOC.immo[v]).map(([an, d]) => `${an} : ${fr.format(d.m2)} €`).join("\n") })).sort((a, b) => b.p25 - a.p25);
+  const el = document.getElementById("g-immo"), etroit = largeur(el) < 560;
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: rows.length * 28 + 70, marginLeft: 120, marginRight: etroit ? 120 : 170, marginBottom: 44, style: styleBase(t),
+    x: { label: "Prix médian du m² d'un appartement (€)", grid: true, nice: true, tickFormat: d => fr.format(d), ...(etroit ? { ticks: [0, 5000, 10000] } : {}) },
+    y: { label: null, domain: rows.map(r => r.nom), tickSize: 0 },
+    marks: [
+      Plot.barX(rows, { x: "p25", y: "nom", fill: t.autres, insetTop: 5, insetBottom: 5, title: r => `${r.nom}\n${r.hist}` }),
+      Plot.dot(rows, { x: "p21", y: "nom", r: 4, fill: t.surface, stroke: t.fg, strokeWidth: 1.5, title: r => `${r.nom} en 2021 : ${fr.format(r.p21)} €` }),
+      Plot.text(rows, { x: r => Math.max(r.p25, r.p21), y: "nom", text: r => `${fr.format(r.p25)} € · ${pct(r.e)}`, dx: 12, textAnchor: "start", fill: t.fg, fontSize: 11 }),
+    ],
+  }));
+  const evs = [...rows].sort((a, b) => b.e - a.e), h = evs[0], b = evs[evs.length - 1];
+  const sansDVF = VILLES.filter(v => !SOC.immo[v]).map(v => NOM[v]);
+  const pas = sansDVF.length ? ` ${sansDVF.join(" et ")} ${sansDVF.length > 1 ? "n'ont pas de prix : leurs départements ne sont pas publiés" : "n'a pas de prix : son département n'est pas publié"} dans DVF.` : "";
+  lecture("lecture-immo", `<b>À retenir :</b> en 2025, le m² d'un appartement va de ${fr.format(rows[rows.length - 1].p25)} € (${rows[rows.length - 1].nom}) à ${fr.format(rows[0].p25)} € (${rows[0].nom}). Entre 2021 et 2025, la ville médiane évolue de ${pct(mediane(rows.map(r => r.e)))} ; ${h.e > 0 ? "plus forte hausse" : "plus faible baisse"} : ${h.nom} (${pct(h.e)}), ${b.e < 0 ? "plus forte baisse" : "plus faible hausse"} : ${b.nom} (${pct(b.e)}). La barre donne le prix de 2025, le rond le prix de 2021 ; survolez une barre pour voir chaque année.${pas}`);
+}
+function jumellesTags() {
+  const vues = new Set(), paires = [];
+  for (const v of ORDRE) {
+    const [w, r] = VILLES.filter(x => x !== v).map(x => [x, correl(PROFILS[v], PROFILS[x])]).sort((a, b) => b[1] - a[1])[0];
+    const cle = [v, w].sort().join("-");
+    if (vues.has(cle)) continue; vues.add(cle);
+    paires.push(`<span class="jumelle"><b>${NOM[v]} ⇄ ${NOM[w]}</b> <span class="num">r = ${f2.format(r)}</span></span>`);
+  }
+  document.getElementById("jumelles").innerHTML = paires.join("");
+}
+
+function jumellesVille() {
+  const top = autres().map(x => [x, correl(PROFILS[VSEL], PROFILS[x])]).sort((a, b) => b[1] - a[1]);
+  const [w, r] = top[0], [z, rz] = top[top.length - 1];
+  document.getElementById("v-jumelles-txt").innerHTML = `${NOM[VSEL]} ressemble le plus ${aV(w)} (r = ${f2.format(r)}) : c'est la meilleure ville témoin pour observer une idée de commerce avant de l'ouvrir. La ville qui lui ressemble le moins est ${NOM[z]} (r = ${f2.format(rz)}). Deux villes se ressemblent quand les mêmes catégories y sont plus ou moins présentes qu'ailleurs ; la corrélation r va de −1 (profils opposés) à 1 (profils identiques).`;
+  document.getElementById("v-jumelles-l").innerHTML = top.slice(0, 3).map(([x, rx]) => `<span class="jumelle"><b>${NOM[x]}</b> <span class="num">r = ${f2.format(rx)}</span></span>`).join("");
+}
+
+/* Hausses et baisses : Clermont contre la médiane */
+function grapheEcarts(t) {
+  const rows = VITRINES.map(c => {
+    const n15 = stock(VSEL, c, i15), n26 = stock(VSEL, c, i26);
+    return { c, nom: court(c), evo: n15 ? (n26 / n15 - 1) * 100 : NaN,
+      med: mediane(autres().map(v => { const a = stock(v, c, i15), b = stock(v, c, i26); return a ? (b / a - 1) * 100 : NaN; })) };
+  }).filter(r => Number.isFinite(r.evo) && Number.isFinite(r.med)).sort((a, b) => b.evo - a.evo);
+  const sel = [...rows.slice(0, 8), ...rows.slice(-8)];
+  const el = document.getElementById("g-ecarts");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: sel.length * 24 + 80, marginLeft: 190, marginRight: 70, marginBottom: 50, style: styleBase(t),
+    x: { label: "Évolution du nombre de commerces, 2015-2026 (%)", grid: true, tickFormat: d => pct(d) },
+    y: { label: null, domain: sel.map(r => r.nom), tickSize: 0 },
+    marks: [
+      Plot.ruleX([0], { stroke: t.muted }),
+      Plot.barX(sel, { x: "evo", y: "nom", fill: r => r.evo >= 0 ? t.hausse : t.baisse, insetTop: 5, insetBottom: 5,
+        title: r => `${r.nom} : ${NOM[VSEL]} ${pct(r.evo)}, médiane ${pct(r.med)}` }),
+      Plot.dot(sel, { x: "med", y: "nom", fill: t.fg, r: 4, title: r => `Médiane des ${NA} autres villes : ${pct(r.med)}` }),
+      Plot.text(sel.filter(r => r.evo >= 0), { x: "evo", y: "nom", text: r => pct(r.evo), dx: 6, textAnchor: "start", fill: t.fg, fontSize: 10.5 }),
+      Plot.text(sel.filter(r => r.evo < 0), { x: () => 0, y: "nom", text: r => pct(r.evo), dx: 6, textAnchor: "start", fill: t.fg, fontSize: 10.5 }),
+    ],
+  }));
+  const h = rows[0], h2 = rows[1], b = rows[rows.length - 1], b2 = rows[rows.length - 2];
+  lecture("lecture-ecarts", `<b>À retenir :</b> ${aV(VSEL)}, les plus fortes hausses sont ${h.nom.toLowerCase()} (${pct(h.evo)}) et ${h2.nom.toLowerCase()} (${pct(h2.evo)}). Les plus fortes baisses sont ${b.nom.toLowerCase()} (${pct(b.evo)}) et ${b2.nom.toLowerCase()} (${pct(b2.evo)}). Le point noir est la médiane des ${NA} autres villes : ${NOM[VSEL]} fait mieux quand sa barre se termine à droite de ce point.`);
+}
+
+/* Une catégorie : indice Clermont contre médiane, et densité par ville */
+const sel = document.getElementById("choix-cat");
+for (const fam of FAMILLES) {
+  const og = document.createElement("optgroup"); og.label = fam;
+  for (const c of D.categories.filter(c => c.famille === fam)) og.append(new Option(c.label, c.id));
+  sel.append(og);
+}
+sel.value = CAT[memo.get("vitrines-cat")] ? memo.get("vitrines-cat") : "resto_trad";
+sel.addEventListener("change", () => { memo.set("vitrines-cat", sel.value); grapheLoupe(theme()); });
+function grapheLoupe(t) {
+  const c = sel.value;
+  const ans = A.filter(a => a >= 2015 && a <= 2026);
+  const indice = v => ans.map(an => { const a0 = stock(v, c, i15); return a0 ? stock(v, c, A.indexOf(an)) / a0 * 100 : NaN; });
+  const ic = indice(VSEL);
+  const im = ans.map((an, k) => mediane(autres().map(v => indice(v)[k])));
+  const rows = [...ans.map((an, k) => ({ an, v: ic[k], s: NOM[VSEL] })), ...ans.map((an, k) => ({ an, v: im[k], s: `Médiane des ${NA} autres villes` }))].filter(d => Number.isFinite(d.v));
+  const el = document.getElementById("g-serie");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: 300, marginLeft: 55, marginBottom: 44, style: styleBase(t),
+    x: { label: "Année", ticks: [2015, 2018, 2021, 2024, 2026], tickFormat: d => String(d) },
+    y: { label: "Indice (2015 = 100)", grid: true },
+    color: { domain: [NOM[VSEL], `Médiane des ${NA} autres villes`], range: [t.clf, t.autres], legend: true },
+    marks: [
+      Plot.ruleY([100], { stroke: t.muted }),
+      Plot.line(rows, { x: "an", y: "v", stroke: "s", strokeWidth: 2.5 }),
+      Plot.dot(rows, { x: "an", y: "v", fill: "s", r: 2.5, title: d => `${d.an} · ${d.s} : ${Math.round(d.v)}` }),
+    ],
+  }));
+  const dens = D.villes.map(v => ({ ville: v.nom, code: v.code, d: mille(v.code, c, i26) })).sort((a, b) => b.d - a.d);
+  const el2 = document.getElementById("g-densite");
+  el2.replaceChildren(Plot.plot({
+    width: largeur(el2), height: 300, marginLeft: 115, marginRight: 45, style: styleBase(t),
+    x: { label: "Commerces pour 1 000 habitants (2026)", grid: true },
+    y: { label: null, domain: dens.map(d => d.ville) },
+    marks: [
+      Plot.barX(dens, { x: "d", y: "ville", fill: d => d.code === VSEL ? t.clf : t.autres }),
+      Plot.text(dens, { x: "d", y: "ville", text: d => f1.format(d.d), dx: 4, textAnchor: "start", fill: t.fg, fontSize: 10.5 }),
+    ],
+  }));
+  const a = stock(VSEL, c, i15), b = stock(VSEL, c, i26);
+  const evoM = mediane(autres().map(v => { const x = stock(v, c, i15); return x ? (stock(v, c, i26) / x - 1) * 100 : NaN; }));
+  const rang = dens.findIndex(d => d.code === VSEL) + 1;
+  lecture("lecture-cat", `<b>À retenir :</b> ${CAT[c].label} : ${fr.format(b)} commerces en 2026, contre ${fr.format(a)} en 2015 (${a ? pct((b / a - 1) * 100) : "n.s."}). La médiane des autres villes évolue de ${Number.isFinite(evoM) ? pct(evoM) : "n.s."}. À gauche, la courbe part de 100 en 2015 : 120 signifie 20 % de commerces en plus. À droite, ${NOM[VSEL]} est ${rangTxt(rang)} sur ${NV} pour la densité.${a < 20 ? " Effectifs faibles : une seule ouverture ou fermeture change fortement le pourcentage." : ""}`);
+}
+
+/* Chaîne ou réseau : la ville choisie contre les autres villes */
+const CATS_CHAINE = ["chaussures", "habillement", "optique", "bijouterie", "boulangerie", "superette", "resto_rapide", "coiffure"];
+function partChaine(villes, c) {
+  let tot = 0, ch = 0;
+  for (const v of villes) { const p = ((D.proprio["2026"][v] || {})[c]) || {}; tot += p.total || 0; ch += (p.chaine || 0) + (p.franchise || 0); }
+  return tot ? ch / tot * 100 : NaN;
+}
+function grapheChaine(t) {
+  const lab = [NOM[VSEL], `${NA} autres villes`], rows = [];
+  for (const c of CATS_CHAINE) {
+    rows.push({ cat: court(c), groupe: lab[0], part: partChaine([VSEL], c) });
+    rows.push({ cat: court(c), groupe: lab[1], part: partChaine(autres(), c) });
+  }
+  const el = document.getElementById("g-chaine");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: CATS_CHAINE.length * 48 + 60, marginLeft: 175, marginRight: 60, style: styleBase(t),
+    fy: { label: null, domain: CATS_CHAINE.map(court), padding: 0.25 },
+    x: { label: "Part des commerces en chaîne ou en réseau (%)", domain: [0, 100], grid: true },
+    y: { axis: null, domain: lab },
+    color: { domain: lab, range: [t.clf, t.autres], legend: true },
+    marks: [
+      Plot.barX(rows.filter(d => Number.isFinite(d.part)), { x: "part", y: "groupe", fy: "cat", fill: "groupe", insetTop: 2, insetBottom: 2, title: d => `${d.cat} · ${d.groupe} : ${f1.format(d.part)} %` }),
+      Plot.text(rows.filter(d => Number.isFinite(d.part)), { x: "part", y: "groupe", fy: "cat", text: d => Math.round(d.part) + " %", dx: 4, textAnchor: "start", fill: t.fg, fontSize: 10 }),
+    ],
+  }));
+  const ec = CATS_CHAINE.map(c => ({ nom: court(c).toLowerCase(), a: partChaine([VSEL], c), b: partChaine(autres(), c) })).filter(r => Number.isFinite(r.a) && Number.isFinite(r.b)).sort((p, q) => (q.a - q.b) - (p.a - p.b));
+  const plus = ec[0], moins = ec[ec.length - 1];
+  lecture("lecture-chaine", `<b>À retenir :</b> l'écart le plus fort avec les autres villes concerne la catégorie « ${plus.nom} » : ${aV(VSEL)}, ${Math.round(plus.a)} % de ces commerces appartiennent à une chaîne ou à un réseau, contre ${Math.round(plus.b)} % dans les ${NA} autres villes. À l'inverse, pour « ${moins.nom} », c'est ${Math.round(moins.a)} % contre ${Math.round(moins.b)} %. La part des entrepreneurs individuels de chaque catégorie est dans le dictionnaire.`);
+}
+
+/* Survie à 3 ans par catégorie (créations 2015-2021, toutes les villes) : les 6 plus fragiles et les 6 plus solides */
+function grapheSurvie(t) {
+  const choix = SVILLE.value, villes = choix ? [choix] : VILLES, seuil = choix ? 15 : 100;
+  const tous = D.categories.map(c => {
+    let cr = 0, vi = 0;
+    for (const v of villes) { const s = (D.survie3[v] || {})[c.id]; if (s) { cr += s.crees; vi += s.vivants; } }
+    return { cat: court(c.id), n: cr, s: cr ? vi / cr * 100 : NaN };
+  }).filter(r => r.n >= seuil && Number.isFinite(r.s)).sort((a, b) => b.s - a.s);
+  const med = mediane(tous.map(r => r.s));
+  const rows = (tous.length > 12 ? [...tous.slice(0, 6), ...tous.slice(-6)] : tous).sort((a, b) => a.s - b.s);
+  const lo0 = Math.min(40, Math.floor(Math.min(...rows.map(r => r.s)) / 10) * 10);
+  const el = document.getElementById("g-survie");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: rows.length * 26 + 80, marginLeft: 190, marginRight: 60, marginBottom: 50, style: styleBase(t),
+    x: { label: "% des commerces créés encore ouverts 3 ans après", domain: [lo0, 100], grid: true, tickFormat: d => d + " %" },
+    y: { label: null, domain: rows.map(r => r.cat), tickSize: 0 },
+    marks: [
+      Plot.ruleX([med], { stroke: t.muted, strokeDasharray: "4 3" }),
+      Plot.ruleY(rows, { y: "cat", x1: lo0, x2: "s", stroke: t.rule, strokeWidth: 2 }),
+      Plot.dot(rows, { x: "s", y: "cat", r: 6, fill: r => r.s >= med ? t.hausse : t.baisse,
+        title: r => `${r.cat} : ${f1.format(r.s)} % (${fr.format(r.n)} créations)` }),
+      Plot.text(rows, { x: "s", y: "cat", text: r => Math.round(r.s) + " %", dx: 10, textAnchor: "start", fill: t.fg, fontSize: 10.5 }),
+    ],
+  }));
+  const hi = tous[0], lo = tous[tous.length - 1], ou = choix ? aV(choix) : `dans les ${NV} villes réunies`;
+  lecture("lecture-survie", `<b>À retenir :</b> ${ou}, la survie à trois ans va de ${Math.round(lo.s)} % pour ${lo.cat.toLowerCase()} à ${Math.round(hi.s)} % pour ${hi.cat.toLowerCase()}. Le trait pointillé est la médiane (${Math.round(med)} %). Vert : au-dessus de la médiane ; rouge : en dessous.${tous.length > 12 ? " Le graphique ne montre que les 6 catégories les plus fragiles et les 6 plus solides." : ""} Seules les catégories avec au moins ${seuil} créations entre 2015 et 2021 sont prises en compte${choix ? " : pour une seule ville, les effectifs sont petits et un pourcentage peut bouger beaucoup" : ""}. Ce taux compte des commerces, pas leur chiffre d'affaires.`);
+}
+
+/* Bilan annuel : ouvertures, fermetures et solde */
+function grapheBilan(t) {
+  const annees = A.filter(a => a >= 2009 && a <= 2025);
+  const rows = annees.map(an => {
+    const ouv = VITRINES.reduce((s, c) => s + (((D.creations[VSEL] || {})[c] || {})[an] || 0), 0);
+    const fer = VITRINES.reduce((s, c) => s + (((D.fermetures[VSEL] || {})[c] || {})[an] || 0), 0);
+    return { an, ouv, fer: -fer, solde: ouv - fer };
+  });
+  const long = rows.flatMap(r => [{ an: r.an, type: "Ouvertures", v: r.ouv }, { an: r.an, type: "Fermetures", v: r.fer }]);
+  const solde = rows.map(r => ({ an: r.an, type: "Solde", v: r.solde }));
+  const el = document.getElementById("g-bilan");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: 320, marginLeft: 60, marginBottom: 44, style: styleBase(t),
+    x: { label: "Année", ticks: annees.filter(a => a % 2 === 1), tickFormat: d => String(d) },
+    y: { label: "Nombre de vitrines", grid: true },
+    color: { domain: ["Ouvertures", "Fermetures", "Solde"], range: [t.clf, t.baisse, t.fg], legend: true },
+    marks: [
+      Plot.ruleY([0], { stroke: t.muted }),
+      Plot.rectY(long, { x1: d => d.an - 0.36, x2: d => d.an + 0.36, y1: 0, y2: "v", fill: "type" }),
+      Plot.lineY(solde, { x: "an", y: "v", stroke: t.fg, strokeWidth: 2 }),
+      Plot.dot(solde, { x: "an", y: "v", fill: t.fg, r: 3, title: d => `${d.an} : solde ${d.v >= 0 ? "+" : ""}${d.v}` }),
+    ],
+  }));
+  const dernier = rows[rows.length - 1], positifs = rows.filter(r => r.solde > 0).length;
+  lecture("lecture-bilan", `<b>À retenir :</b> ${positifs === rows.length ? "depuis 2009, les ouvertures ont dépassé les fermetures chaque année" : "les ouvertures ont dépassé les fermetures " + positifs + " années sur " + rows.length}. En ${dernier.an}, ${NOM[VSEL]} a enregistré ${fr.format(dernier.ouv)} ouvertures et ${fr.format(-dernier.fer)} fermetures, soit un solde de ${dernier.solde >= 0 ? "+" : "−"}${fr.format(Math.abs(dernier.solde))}. Le graphique commence en 2009 : les fermetures antérieures à 2008 sont absentes de SIRENE sous les codes d'activité actuels, et 2008 est l'année du changement de nomenclature. Les dernières années sont à lire avec prudence : certaines fermetures sont déclarées avec retard.`);
+}
+
+/* ===================== Ajouts : chaînes, rotation, femmes, centre, implantation, matrice ===================== */
+const proprioTot = (an, v) => {
+  const p = D.proprio[an][v] || {}, r = { total: 0, ch: 0, f: 0, m: 0 };
+  for (const c of VITRINES) if (p[c]) { r.total += p[c].total; r.ch += p[c].chaine + p[c].franchise; r.f += p[c].ei_f || 0; r.m += p[c].ei_m || 0; }
+  return r;
+};
+/* Haltère 2015 → 2026 : un trait par ville, cercle vide en 2015, point plein en 2026 */
+function haltere(el, rows, t, xlabel, opts = {}) {
+  const pts = rows.flatMap(r => [{ ...r, an: 2015, s: r.a }, { ...r, an: 2026, s: r.b }]);
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: rows.length * 28 + 60, marginLeft: opts.ml || 125, marginRight: 95, marginBottom: 44, style: styleBase(t),
+    x: { label: xlabel, grid: true, nice: true, tickFormat: d => fr.format(d) + " %" },
+    y: { label: null, domain: rows.map(r => r.nom), tickSize: 0 },
+    marks: [
+      Plot.link(rows, { x1: "a", x2: "b", y1: "nom", y2: "nom", stroke: t.muted, strokeWidth: 2, strokeOpacity: 0.7 }),
+      Plot.dot(pts, { x: "s", y: "nom", r: 5, strokeWidth: 1.6, stroke: t.fg, fill: d => d.an === 2015 ? t.surface : t.fg, title: d => `${d.nom}, ${d.an} : ${f1.format(d.s)} %` }),
+      Plot.text(rows, { x: r => Math.max(r.a, r.b), y: "nom", text: r => f1.format(r.a) + " → " + f1.format(r.b) + " %", dx: 9, textAnchor: "start", fill: t.fg, fontSize: 10.5 }),
+    ],
+  }));
+}
+
+function grapheChaines(t) {
+  const rows = VILLES.map(v => { const a = proprioTot("2015", v), b = proprioTot("2026", v);
+    return { v, nom: NOM[v], a: a.ch / a.total * 100, b: b.ch / b.total * 100, n15: a.ch, n26: b.ch }; }).sort((p, q) => q.b - p.b);
+  haltere(document.getElementById("g-chaines"), rows, t, "Part des commerces de vitrine en chaîne ou en réseau (%)");
+  const baisse = rows.filter(r => r.b < r.a).length, plus = rows.filter(r => r.n26 > r.n15).length, h = rows[0], b = rows[rows.length - 1];
+  lecture("lecture-chaines", `<b>À retenir :</b> entre 2015 et 2026, la part des chaînes et réseaux recule dans ${baisse} villes sur ${NV}, alors que leur nombre de commerces progresse dans ${plus} villes. Les chaînes ne disparaissent donc pas : ce sont surtout les indépendants, souvent en micro-entreprise, qui se multiplient plus vite. En 2026, la part va de ${f1.format(b.b)} % (${b.nom}) à ${f1.format(h.b)} % (${h.nom}).`);
+}
+
+function grapheRotation(t) {
+  const ans = d3.range(2015, 2024);
+  const rows = VILLES.map(v => {
+    let o = 0, f = 0, s = 0;
+    for (const an of ans) { const i = A.indexOf(an); for (const c of VITRINES) { o += ((D.creations[v] || {})[c] || {})[an] || 0; f += ((D.fermetures[v] || {})[c] || {})[an] || 0; s += stock(v, c, i); } }
+    return { v, nom: NOM[v], o: o / s * 100, f: f / s * 100 };
+  });
+  const ox = [Math.floor(Math.min(...rows.map(r => r.o)) - 0.5), Math.ceil(Math.max(...rows.map(r => r.o)) + 0.5)];
+  const oy = [Math.floor(Math.min(...rows.map(r => r.f)) - 0.5), Math.ceil(Math.max(...rows.map(r => r.f)) + 0.5)];
+  const el = document.getElementById("g-rotation"), W = largeur(el), H = 400, mL = 60, mR = 20, mT = 20, mB = 50;
+  const px = x => mL + (x - ox[0]) / (ox[1] - ox[0]) * (W - mL - mR), py = y => mT + (oy[1] - y) / (oy[1] - oy[0]) * (H - mT - mB);
+  const pris = rows.map(r => ({ x0: px(r.o) - 8, x1: px(r.o) + 8, y0: py(r.f) - 8, y1: py(r.f) + 8 }));
+  for (const r of [...rows].sort((p, q) => q.f - p.f)) {
+    const lw = r.nom.length * 6.3, x = px(r.o), y = py(r.f);
+    const cotes = [{ cote: "d", x0: x + 9, x1: x + 11 + lw }, { cote: "g", x0: x - 11 - lw, x1: x - 9 }];
+    const ok = cotes.find(c => c.x1 < W && c.x0 > 0 && !pris.some(o => c.x0 < o.x1 && c.x1 > o.x0 && y - 6 < o.y1 && y + 6 > o.y0)) || cotes[0];
+    r.cote = ok.cote; pris.push({ x0: ok.x0, x1: ok.x1, y0: y - 6, y1: y + 6 });
+  }
+  el.replaceChildren(Plot.plot({
+    width: W, height: H, marginLeft: mL, marginRight: mR, marginTop: mT, marginBottom: mB, style: styleBase(t),
+    x: { label: "Ouvertures par an, pour 100 commerces (moyenne 2015-2023)", domain: ox, grid: true, tickFormat: d => fr.format(d) + " %" },
+    y: { label: "Fermetures par an, pour 100 commerces", domain: oy, grid: true, tickFormat: d => fr.format(d) + " %" },
+    marks: [
+      Plot.dot(rows, { x: "o", y: "f", r: 7, fill: t.autres, fillOpacity: 0.9,
+        title: r => `${r.nom} : ${f1.format(r.o)} ouvertures et ${f1.format(r.f)} fermetures pour 100 commerces` }),
+      ...[["d", 11, "start"], ["g", -11, "end"]].map(([c, dx, ta]) => Plot.text(rows.filter(r => r.cote === c), { x: "o", y: "f", text: "nom", dx, textAnchor: ta, fill: t.fg, fontSize: 11 })),
+    ],
+  }));
+  const mo = mediane(rows.map(r => r.o)), mf = mediane(rows.map(r => r.f));
+  const vite = [...rows].sort((p, q) => (q.o + q.f) - (p.o + p.f)), plusOuv = rows.filter(r => r.o > r.f).length;
+  lecture("lecture-rotation", `<b>À retenir :</b> dans la ville médiane, chaque année, ${f1.format(mo)} commerces ouvrent et ${f1.format(mf)} ferment pour 100 commerces existants. Les ouvertures dépassent les fermetures dans ${plusOuv === NV ? `les ${NV} villes` : `${plusOuv} villes sur ${NV}`} : le nombre de commerces augmente. Le commerce se renouvelle le plus vite à ${vite[0].nom}, le plus lentement à ${vite[vite.length - 1].nom}. Plus un point est haut et à droite, plus le renouvellement est rapide. La période s'arrête en 2023, car les fermetures récentes sont enregistrées avec retard.`);
+}
+
+function grapheFemmes(t) {
+  const part = o => o.f + o.m ? o.f / (o.f + o.m) * 100 : NaN;
+  const villes = VILLES.map(v => ({ v, nom: NOM[v], a: part(proprioTot("2015", v)), b: part(proprioTot("2026", v)) })).sort((p, q) => q.b - p.b);
+  haltere(document.getElementById("g-femmes-villes"), villes, t, "Part de femmes parmi les entrepreneurs individuels (%)", { ml: 115 });
+  const hausse = villes.filter(r => r.b > r.a).length, h = villes[0], b = villes[villes.length - 1];
+  lecture("lecture-femmes", `<b>À retenir :</b> entre 2015 et 2026, la part des femmes parmi les entrepreneurs individuels qui tiennent un commerce de vitrine progresse dans ${hausse} villes sur ${NV}. En 2026, elle va de ${f1.format(b.b)} % (${b.nom}) à ${f1.format(h.b)} % (${h.nom}). Les sociétés (SARL, SAS…) ne sont pas comptées, car SIRENE n'en donne pas le dirigeant. Cercle vide : 2015 ; point plein : 2026.`);
+}
+
+function grapheFemmesCat(t) {
+  const p26 = D.proprio["2026"], lab = [NOM[VSEL], `${NA} autres villes`];
+  const cats = VITRINES.map(c => {
+    const a = p26[VSEL][c] || {}, n = (a.ei_f || 0) + (a.ei_m || 0);
+    let f = 0, m = 0; for (const v of autres()) { const b = (p26[v] || {})[c] || {}; f += b.ei_f || 0; m += b.ei_m || 0; }
+    return { c, nom: court(c), n, vs: n ? a.ei_f / n * 100 : NaN, gv: f + m ? f / (f + m) * 100 : NaN };
+  }).filter(r => r.n >= 15).sort((p, q) => q.vs - p.vs);
+  const el = document.getElementById("g-femmes-cat");
+  el.replaceChildren(Plot.plot({
+    width: largeur(el), height: cats.length * 22 + 70, marginLeft: 180, marginRight: 20, marginBottom: 44, style: styleBase(t),
+    x: { label: "Part de femmes parmi les entrepreneurs individuels, 2026 (%)", domain: [0, 100], grid: true, tickFormat: d => fr.format(d) + " %" },
+    y: { label: null, domain: cats.map(r => r.nom), tickSize: 0 },
+    color: { domain: lab, range: [t.clf, t.fg], legend: true },
+    marks: [
+      Plot.ruleX([50], { stroke: t.muted, strokeDasharray: "4 3" }),
+      Plot.barX(cats, { x: "vs", y: "nom", fill: t.clf, insetTop: 4, insetBottom: 4, title: r => `${r.nom} · ${lab[0]} : ${f1.format(r.vs)} % de femmes (${r.n} entrepreneurs individuels)` }),
+      Plot.dot(cats, { x: "gv", y: "nom", r: 3.5, fill: t.fg, title: r => `${r.nom} · ${lab[1]} : ${f1.format(r.gv)} %` }),
+    ],
+  }));
+  const tv = proprioTot("2026", VSEL), tot = tv.f + tv.m ? tv.f / (tv.f + tv.m) * 100 : NaN;
+  const medA = mediane(autres().map(v => { const o = proprioTot("2026", v); return o.f + o.m ? o.f / (o.f + o.m) * 100 : NaN; }));
+  const fem = cats[0], mas = cats[cats.length - 1];
+  lecture("lecture-femmes-cat", `<b>À retenir :</b> ${aV(VSEL)}, ${f1.format(tot)} % des entrepreneurs individuels qui tiennent un commerce de vitrine sont des femmes en 2026 (médiane des autres villes : ${f1.format(medA)} %).` + (cats.length > 1 ? ` Les écarts entre métiers sont nets : ${fem.nom.toLowerCase()} compte ${Math.round(fem.vs)} % de femmes, ${mas.nom.toLowerCase()} ${Math.round(mas.vs)} %.` : "") + ` La barre est ${NOM[VSEL]}, le point noir les ${NA} autres villes, le trait pointillé la parité ; seules les catégories avec au moins 15 entrepreneurs individuels sont affichées.`);
+}
+
+/* Matrice des opportunités */
+function grapheMatrice(t) {
+  const sv = c => { let cr = 0, vi = 0; for (const v of VILLES) { const s = (D.survie3[v] || {})[c]; if (s) { cr += s.crees; vi += s.vivants; } } return cr ? vi / cr * 100 : NaN; };
+  const rows = VITRINES.map(c => {
+    const n15 = stock(VSEL, c, i15), n26 = stock(VSEL, c, i26), med = mediane(autres().map(v => mille(v, c, i26)));
+    return { c, nom: court(c), n15, n26, ratio: mille(VSEL, c, i26) / med, y: (n26 / n15 - 1) * 100, s: sv(c) };
+  }).filter(r => r.n15 >= 10 && Number.isFinite(r.ratio) && r.ratio > 0 && Number.isFinite(r.s));
+  const ref = IND[VSEL].evo, sMed = mediane(rows.map(r => r.s));
+  document.getElementById("m-ref").textContent = pct(ref);
+  const dens = r => r.ratio >= 1.1 ? `${f1.format(r.ratio)} fois plus qu'ailleurs` : r.ratio <= 0.9 ? `${f1.format(1 / r.ratio)} fois moins qu'ailleurs` : r.ratio < 1 ? "un peu moins qu'ailleurs" : "un peu plus qu'ailleurs";
+  const CASES = [
+    { id: "etudier", titre: "À étudier", sous: "Moins présent qu'ailleurs, et en croissance rapide", c: "var(--hausse)", f: r => r.ratio < 1 && r.y > ref, tri: (a, b) => b.y - a.y },
+    { id: "remplit", titre: "Ça se remplit vite", sous: "Déjà plus présent qu'ailleurs, et en croissance rapide", c: "var(--f-resto)", f: r => r.ratio >= 1 && r.y > ref, tri: (a, b) => b.y - a.y },
+    { id: "calme", titre: "Peu présent, peu de mouvement", sous: "Moins présent qu'ailleurs, croissance lente ou recul", c: "var(--autres)", f: r => r.ratio < 1 && r.y <= ref, tri: (a, b) => a.ratio - b.ratio },
+    { id: "installe", titre: "Marché installé", sous: "Déjà plus présent qu'ailleurs, croissance lente ou recul", c: "var(--f-equip)", f: r => r.ratio >= 1 && r.y <= ref, tri: (a, b) => b.ratio - a.ratio },
+  ];
+  const groupes = Object.fromEntries(CASES.map(k => [k.id, rows.filter(k.f).sort(k.tri)]));
+  document.getElementById("g-matrice-cases").innerHTML = CASES.map(k => `<div class="case" style="--c:${k.c}"><h4>${k.titre}</h4><p class="sous">${k.sous}</p>` +
+    (groupes[k.id].length ? `<ul>${(PLUS.mat ? groupes[k.id] : groupes[k.id].slice(0, 4)).map(r => `<li title="${CAT[r.c].label} : ${r.n15} commerces en 2015, ${r.n26} en 2026 ; survie à 3 ans ${Math.round(r.s)} %"><span class="pt" style="background:${r.s >= sMed ? "var(--hausse)" : "var(--baisse)"}"></span><span class="nom-c">${r.nom}</span><span class="chiffres">${dens(r)} · ${pct(r.y)} depuis 2015</span></li>`).join("")}</ul>` + (!PLUS.mat && groupes[k.id].length > 4 ? `<p class="autres-n">+ ${groupes[k.id].length - 4} autre${groupes[k.id].length > 5 ? "s" : ""}</p>` : "") : `<p class="vide">Aucune catégorie.</p>`) + `</div>`).join("");
+  majBouton("mat-plus", PLUS.mat, rows.length, CASES.reduce((s, k) => s + Math.min(4, groupes[k.id].length), 0));
+  const liste = a => { const n = a.map(r => r.nom.toLowerCase()); return n.length > 1 ? n.slice(0, -1).join(", ") + " et " + n[n.length - 1] : n.join(""); };
+  const et = groupes.etudier, rv = groupes.remplit, vite = et.filter(r => r.y >= 100);
+  lecture("lecture-matrice", `<b>À retenir :</b> ${aV(VSEL)}, ${et.length ? `la case « À étudier » regroupe ${liste(et)} : moins présents qu'ailleurs, ils progressent plus vite que l'ensemble des commerces` : "aucune catégorie n'est à la fois moins présente qu'ailleurs et en croissance rapide"}. ${rv.length ? `À l'inverse, ${liste(rv)} ${rv.length > 1 ? "sont déjà plus présents" : "est déjà plus présent"} qu'ailleurs et ${rv.length > 1 ? "continuent" : "continue"} de croître : la place s'y réduit.` : ""}${vite.length ? ` Attention : ${liste(vite)} ${vite.length > 1 ? "ont" : "a"} plus que doublé depuis 2015 ; même ${vite.length > 1 ? "s'ils restent" : "s'il reste"} moins nombreux qu'ailleurs, les concurrents arrivent vite.` : ""} Une case donne une piste, pas une décision : il faut ensuite vérifier la demande et l'emplacement. Seules les catégories avec au moins 10 commerces en 2015 sont classées.`);
+  if (document.getElementById("m-details").open) grapheMatriceNuage(t);
+}
+
+function grapheMatriceNuage(t) {
+  const sv = c => { let cr = 0, vi = 0; for (const v of VILLES) { const s = (D.survie3[v] || {})[c]; if (s) { cr += s.crees; vi += s.vivants; } } return cr ? vi / cr * 100 : NaN; };
+  const rows = VITRINES.map(c => {
+    const n15 = stock(VSEL, c, i15), n26 = stock(VSEL, c, i26), med = mediane(autres().map(v => mille(v, c, i26)));
+    return { c, nom: court(c), n15, n26, x: Math.log2(mille(VSEL, c, i26) / med), y: (n26 / n15 - 1) * 100, s: sv(c) };
+  }).filter(r => r.n15 >= 10 && Number.isFinite(r.x) && Number.isFinite(r.s));
+  const sMed = mediane(rows.map(r => r.s)), ref = IND[VSEL].evo, nMax = Math.max(...rows.map(r => r.n26));
+  rows.forEach(r => { r.rad = Math.max(3.5, 20 * Math.sqrt(r.n26 / nMax)); });
+  const xm = Math.max(1.2, ...rows.map(r => Math.abs(r.x))) * 1.12;
+  const y0 = Math.min(-30, ...rows.map(r => r.y)) - 12, y1 = Math.max(...rows.map(r => r.y)) + 18;
+  const el = document.getElementById("g-matrice"), W = largeur(el), H = 500, mL = 60, mR = 16, mT = 16, mB = 50;
+  const px = x => mL + (x + xm) / (2 * xm) * (W - mL - mR), py = y => mT + (y1 - y) / (y1 - y0) * (H - mT - mB);
+  const PRIO = ["caviste", "primeur", "boucherie", "poissonnerie", "beaute", "resto_rapide"];
+  const ordre = [...rows].sort((a, b) => (PRIO.includes(b.c) - PRIO.includes(a.c)) || (b.rad - a.rad));
+  const boites = rows.map(r => ({ id: r.c, x0: px(r.x) - r.rad, x1: px(r.x) + r.rad, y0: py(r.y) - r.rad, y1: py(r.y) + r.rad }));
+  const etiq = [];
+  for (const r of ordre) {
+    const lw = r.nom.length * 6.1, cx = px(r.x), cy = py(r.y);
+    for (const dy of [-(r.rad + 9), r.rad + 11]) {
+      const b = { id: "", x0: cx - lw / 2, x1: cx + lw / 2, y0: cy + dy - 7, y1: cy + dy + 6 };
+      if (b.x0 < mL || b.x1 > W - mR || boites.some(o => o.id !== r.c && b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
+      etiq.push({ ...r, ly: r.y - dy * (y1 - y0) / (H - mT - mB) }); boites.push(b); break;
+    }
+  }
+  const coul = r => d3.interpolateRgb(t.surface, r.s >= sMed ? t.hausse : t.baisse)(0.3 + 0.7 * Math.min(1, Math.abs(r.s - sMed) / 12));
+  const ticks = [-3, -2, -1, 0, 1, 2, 3].filter(v => Math.abs(v) <= xm);
+  const etroit = W < 560;
+  const coin = (txt, fa, dx, dy) => Plot.text([txt], { frameAnchor: fa, dx, dy, fill: t.muted, fontWeight: 700, fontSize: 11, lineWidth: 16 });
+  el.replaceChildren(Plot.plot({
+    width: W, height: H, marginLeft: mL, marginRight: mR, marginTop: mT, marginBottom: mB, style: styleBase(t),
+    x: { domain: [-xm, xm], ticks, tickFormat: v => v === 0 ? "médiane" : v > 0 ? "×" + 2 ** v : "÷" + 2 ** -v, label: etroit ? "Densité vs médiane →" : `Densité ${aV(VSEL)}, comparée à la médiane des ${NA} autres villes →`, grid: true },
+    y: { domain: [y0, y1], label: etroit ? "Évolution 2015-2026" : `Évolution du nombre de commerces ${aV(VSEL)}, 2015-2026 (%)`, grid: true, tickFormat: d => pct(d) },
+    r: { type: "identity" },
+    marks: [
+      Plot.ruleX([0], { stroke: t.fg, strokeOpacity: 0.5 }),
+      Plot.ruleY([ref], { stroke: t.fg, strokeOpacity: 0.5, strokeDasharray: "5 4" }),
+      Plot.text(etroit ? [] : [`ensemble des vitrines : ${pct(ref)}`], { x: xm, y: ref, textAnchor: "end", dy: -7, dx: -4, fill: t.muted, fontSize: 10 }),
+      coin(etroit ? "À étudier" : "Rare, croissance rapide : à étudier", "top-left", 8, 8),
+      coin(etroit ? "Saturation ?" : "Dense, croissance rapide : risque de saturation", "top-right", -8, 8),
+      coin(etroit ? "Lent" : "Rare, croissance lente ou recul", "bottom-left", 8, -8),
+      coin(etroit ? "Mûr" : "Dense, croissance lente ou recul : marché mûr", "bottom-right", -8, -8),
+      Plot.dot(rows, { x: "x", y: "y", r: "rad", fill: coul, stroke: t.fg, strokeWidth: 0.8, strokeOpacity: 0.6,
+        title: r => `${CAT[r.c].label}\nDensité : ${r.x >= 0 ? "×" + f1.format(2 ** r.x) : "÷" + f1.format(2 ** -r.x)} par rapport à la médiane\nÉvolution 2015-2026 : ${pct(r.y)} (${r.n15} → ${r.n26})\nSurvie à 3 ans (${NV} villes) : ${Math.round(r.s)} %` }),
+      Plot.text(etiq, { x: "x", y: "ly", text: "nom", fill: t.fg, fontSize: 10.5, stroke: t.surface, strokeWidth: 3, paintOrder: "stroke" }),
+    ],
+  }));
+  document.getElementById("m-legende").innerHTML = `<span>Taille : nombre de commerces ${aV(VSEL)} en 2026</span><span><i style="background:${t.hausse}"></i>survie à 3 ans au-dessus de la médiane (${Math.round(sMed)} %)</span><span><i style="background:${t.baisse}"></i>en dessous</span>`;
+  return rows;
+}
+
+/* ===================== Explorer ===================== */
+function dessinerFaits() {
+  const v = VSEL, n = c => stock(v, c, i26), lieu = aV(v);
+  const chMed = mediane(autres().map(x => IND[x].chaine));
+  const rr = n("resto_rapide"), bo = n("boulangerie");
+  const faits = [];
+  if (rr && bo) faits.push(rr >= bo
+    ? { v: f1.format(rr / bo) + " fois", t: `plus de restaurants rapides que de boulangeries ${lieu} (${fr.format(rr)} contre ${fr.format(bo)}).` }
+    : { v: f1.format(bo / rr) + " fois", t: `plus de boulangeries que de restaurants rapides ${lieu} (${fr.format(bo)} contre ${fr.format(rr)}).` });
+  faits.push({ v: fr.format(n("coiffure")), t: `salons de coiffure ${lieu}, contre ${fr.format(n("pharmacie"))} pharmacies.` });
+  faits.push({ v: "1 sur " + Math.round(100 / IND[v].chaine), t: `commerces de vitrine appartient à une chaîne ou à un réseau. Dans la ville médiane des autres villes, c'est 1 sur ${Math.round(100 / chMed)}.` });
+  const vd15 = stock(v, "vente_distance", i15);
+  if (vd15) faits.push({ v: "×" + f1.format(n("vente_distance") / vd15), t: `commerces de vente à distance ${lieu} depuis 2015 (de ${fr.format(vd15)} à ${fr.format(n("vente_distance"))}).` });
+  const po = n("poissonnerie");
+  faits.push({ v: fr.format(po), t: `${po > 1 ? "poissonneries enregistrées" : "poissonnerie enregistrée"} ${lieu} en 2026. Les étals des marchés ne sont pas comptés : ils relèvent d'un autre code d'activité.` });
+  if (v === CLF) {
+    faits.push({ v: MOIS_LONG[EX.mois.clf.indexOf(Math.max(...EX.mois.clf))], t: "mois où Clermont enregistre le plus d'ouvertures (2015-2025)." });
+    const enseigne = (D.enseignes_clermont || [])[0];
+    if (enseigne) faits.push({ v: fr.format(enseigne.n), t: `établissements sous l'enseigne ${enseigne.enseigne} (${court(enseigne.cat).toLowerCase()}), l'enseigne de réseau la plus présente à Clermont.` });
+  }
+  document.getElementById("g-faits").replaceChildren(...faits.map(f => {
+    const d = document.createElement("div"); d.className = "fait";
+    d.innerHTML = `<b>${f.v}</b><span>${f.t}</span>`;
+    return d;
+  }));
+}
+
+/* Ma ville en commerces */
+const P = { tri: document.getElementById("p-tri"), annee: document.getElementById("p-annee"),
+  anneeTxt: document.getElementById("p-annee-txt"), jouer: document.getElementById("p-jouer"), familles: document.getElementById("p-familles"),
+  grille: document.getElementById("p-grille"), resume: document.getElementById("p-resume") };
+let familleActive = "Toutes";
+for (const f of ["Toutes", ...FAMILLES]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.dataset.f = f; b.setAttribute("aria-pressed", f === familleActive);
+  b.innerHTML = (f === "Toutes" ? "" : `<span class="pastille" style="background:var(${FAM_VAR[f]})"></span>`) + (FAM_COURT[f] || f);
+  b.addEventListener("click", () => { familleActive = f; P.familles.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === f)); dessinerPanneau(false); });
+  P.familles.append(b);
+}
+const cartes = {};
+for (const c of D.categories) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "carte"; b.style.setProperty("--fam", `var(${FAM_VAR[c.famille]})`);
+  b.innerHTML = `<span class="nom">${c.label.replace(/ \(.*\)/, "")}</span><span class="val"><span class="n">0</span><small>‰ hab.</small></span><span class="un"></span>
+    <span class="jauge" aria-hidden="true"><span class="piste"></span><span class="med"></span><span class="moi"></span></span><span class="pied"><span class="rang"></span><span class="evo"></span></span>`;
+  b.addEventListener("click", () => { sel.value = c.id; memo.set("vitrines-cat", c.id); grapheLoupe(theme()); aller("cl-loupe"); });
+  b._val = 0;
+  cartes[c.id] = b;
+}
+function animer(el, de, a) {
+  if (!mouvement || de === a) { el.textContent = f2.format(a); return; }
+  const t0 = performance.now(), d = 450;
+  const pas = t => { const k = Math.min(1, (t - t0) / d); el.textContent = f2.format(de + (a - de) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas);
+}
+function dessinerPanneau(anim = true) {
+  const v = VSEL, an = +P.annee.value, i = A.indexOf(an), i0 = 0;
+  P.anneeTxt.textContent = an;
+  const lignes = D.categories.filter(c => familleActive === "Toutes" || c.famille === familleActive).map(c => {
+    const toutes = VILLES.map(x => mille(x, c.id, i));
+    const lo = Math.min(...toutes), hi = Math.max(...toutes);
+    const moi = mille(v, c.id, i), med = mediane(VILLES.filter(x => x !== v).map(x => mille(x, c.id, i)));
+    const rang = [...toutes].sort((a, b) => b - a).indexOf(moi) + 1;
+    const n0 = stock(v, c.id, i0), n = stock(v, c.id, i);
+    return { c, moi, med, lo, hi, rang, evo: n0 ? (n / n0 - 1) * 100 : NaN, ecart: med ? moi / med : NaN };
+  });
+  const cle = P.tri.value;
+  lignes.sort((a, b) => cle === "dens" ? b.moi - a.moi : cle === "evo" ? (b.evo || -1e9) - (a.evo || -1e9) : (b.ecart || 0) - (a.ecart || 0));
+  const tout = PLUS.cartes || familleActive !== "Toutes", affC = tout ? lignes : lignes.slice(0, 8);
+  majBouton("p-plus", PLUS.cartes, lignes.length, affC.length, familleActive !== "Toutes");
+  P.grille.replaceChildren(...affC.map(l => {
+    const b = cartes[l.c.id];
+    const pos = x => l.hi > l.lo ? (x - l.lo) / (l.hi - l.lo) * 100 : 50;
+    animer(b.querySelector(".n"), anim ? b._val : l.moi, l.moi); b._val = l.moi;
+    b.querySelector(".un").textContent = unPour(v, l.c.id, i);
+    b.querySelector(".moi").style.left = pos(l.moi) + "%";
+    b.querySelector(".med").style.left = pos(l.med) + "%";
+    b.querySelector(".rang").textContent = `rang ${l.rang}/${NV}`;
+    const e = b.querySelector(".evo");
+    e.textContent = an === 2000 ? "" : Number.isFinite(l.evo) ? `${pct(l.evo)} vs 2000` : "nouveau";
+    e.className = "evo " + (l.evo >= 0 ? "h" : "b");
+    b.setAttribute("aria-label", `${l.c.label} : ${f2.format(l.moi)} pour 1 000 habitants, rang ${l.rang} sur ${NV}`);
+    return b;
+  }));
+  const tot = VITRINES.reduce((s, c) => s + stock(v, c, i), 0);
+  const tot0 = VITRINES.reduce((s, c) => s + stock(v, c, i0), 0);
+  const ext = lignes.filter(l => stock(v, l.c.id, i) >= 10);
+  const top = [...ext].sort((a, b) => b.ecart - a.ecart)[0], bas = [...ext].sort((a, b) => a.ecart - b.ecart)[0];
+  P.resume.innerHTML = `Au 1<sup>er</sup> janvier ${an}, <b>${NOM[v]}</b> compte <b>${fr.format(tot)}</b> commerces de vitrine, soit <b>${f2.format(tot / POP[v] * 1000)}</b> pour 1 000 habitants${an > 2000 ? ` (${pct((tot / tot0 - 1) * 100)} depuis 2000)` : ""}.` +
+    (top && bas ? ` Point fort par rapport à la médiane : <b>${court(top.c.id).toLowerCase()}</b> (${pct((top.ecart - 1) * 100)}). Point faible : <b>${court(bas.c.id).toLowerCase()}</b> (${pct((bas.ecart - 1) * 100)}).` : "");
+}
+let minuteur = null;
+function stopLecture() { clearInterval(minuteur); minuteur = null; P.jouer.textContent = "▶ Lecture"; }
+P.jouer.addEventListener("click", () => {
+  if (minuteur) return stopLecture();
+  if (+P.annee.value === 2026) { P.annee.value = 2000; dessinerPanneau(); }
+  P.jouer.textContent = "❚❚ Pause";
+  minuteur = setInterval(() => {
+    const an = +P.annee.value + 1;
+    if (an > 2026) return stopLecture();
+    P.annee.value = an; dessinerPanneau();
+    if (an === 2026) stopLecture();
+  }, 750);
+});
+P.annee.addEventListener("input", () => { stopLecture(); dessinerPanneau(); });
+P.tri.addEventListener("change", () => dessinerPanneau(false));
+
+/* Dictionnaire des commerces */
+let dicoTri = { k: "n26", d: -1 };
+let DICO = [];
+function calculerDico() {
+  DICO = D.categories.map(c => {
+  const n26 = stock(VSEL, c.id, i26), n15 = stock(VSEL, c.id, i15);
+  const s = (D.survie3[VSEL] || {})[c.id], p = ((D.proprio["2026"][VSEL] || {})[c.id]) || {};
+  return { label: c.label, famille: c.famille, naf: (EX.naf[c.id] || []).join(", "), n26, p1000: mille(VSEL, c.id, i26),
+    evo: n15 ? (n26 / n15 - 1) * 100 : NaN, survie: s && s.crees ? s.vivants / s.crees * 100 : NaN,
+    ei: p.total ? p.ei / p.total * 100 : NaN };
+});
+}
+function dessinerDico() {
+  const q = document.getElementById("dico-q").value.trim().toLowerCase();
+  const cmp = (a, b) => {
+    const x = a[dicoTri.k], y = b[dicoTri.k];
+    if (typeof x === "string") return x.localeCompare(y, "fr");
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return Number(Number.isFinite(x)) - Number(Number.isFinite(y));
+    return x - y;
+  };
+  const rows = DICO.filter(r => !q || `${r.label} ${r.naf}`.toLowerCase().includes(q)).sort((a, b) => cmp(a, b) * dicoTri.d);
+  const affD = PLUS.dico || q ? rows : rows.slice(0, 10);
+  majBouton("dico-plus", PLUS.dico, rows.length, affD.length, !!q);
+  document.getElementById("dico-b").replaceChildren(...affD.map(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><span class="pastille-f" style="background:var(${FAM_VAR[r.famille]})"></span>${r.label}</td>
+      <td>${r.naf || "–"}</td><td class="n">${fr.format(r.n26)}</td><td class="n">${f2.format(r.p1000)}</td>
+      <td class="n">${Number.isFinite(r.evo) ? pct(r.evo) : "–"}</td>
+      <td class="n">${Number.isFinite(r.survie) ? Math.round(r.survie) + " %" : "–"}</td>
+      <td class="n">${Number.isFinite(r.ei) ? Math.round(r.ei) + " %" : "–"}</td>`;
+    return tr;
+  }));
+  document.querySelectorAll("#dico-t th").forEach(th => th.setAttribute("aria-sort", th.dataset.k === dicoTri.k ? (dicoTri.d > 0 ? "ascending" : "descending") : "none"));
+}
+document.querySelectorAll("#dico-t th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.k;
+  dicoTri = { k, d: dicoTri.k === k ? -dicoTri.d : (k === "label" || k === "naf" ? 1 : -1) };
+  dessinerDico();
+}));
+document.getElementById("dico-q").addEventListener("input", dessinerDico);
+
+/* ===================== Menu, affichage et lancement ===================== */
+
+
+/* ===================== Où ouvrir ? Outil de recherche ===================== */
+const ZN = window.ZONES || { villes: {} }, RAYON_Z = 500;
+const OUTIL = { mode: "c", choix: { c: "caviste", v: CLF, d: "caviste", dv: CLF, r: "tout" }, tout: false, zone: null, poids: { place: 2, dyn: 2, sol: 2, ind: 2 } };
+/* Activités qu'on ne peut pas ouvrir librement (licence) ou qui ne relèvent pas d'un porteur de projet */
+const EXCLUS = ["tabac", "pharmacie", "banque"], LIBRES = VITRINES.filter(c => !EXCLUS.includes(c));
+const ARTICLES = { "rue": "la", "avenue": "l'", "place": "la", "boulevard": "le", "quai": "le", "cours": "le", "chemin": "le", "allée": "l'", "allee": "l'",
+  "impasse": "l'", "route": "la", "passage": "le", "square": "le", "promenade": "la", "esplanade": "l'", "faubourg": "le", "rond-point": "le", "parvis": "le",
+  "mail": "le", "galerie": "la", "villa": "la", "grande": "la", "centre": "le", "quartier": "le", "zone": "la" };
+const autourDe = nom => { const a = ARTICLES[nom.split(" ")[0]]; return a === "le" ? `autour du ${nom}` : a === "la" ? `autour de la ${nom}` : a === "l'" ? `autour de l'${nom}` : `autour de « ${nom} »`; };
+const CIBLES = [
+  ...FAMILLES.filter(f => f !== "Hors boutique").map(f => ({ id: "fam:" + f, label: `Toute la famille « ${FAM_COURT[f] || f} »`, court: (FAM_COURT[f] || f).toLowerCase(), fam: f, cats: LIBRES.filter(c => CAT[c].famille === f) })),
+  ...LIBRES.map(c => ({ id: c, label: CAT[c].label, court: court(c).toLowerCase(), fam: CAT[c].famille, cats: [c] })),
+];
+const CIB = Object.fromEntries(CIBLES.map(c => [c.id, c]));
+const sommeStock = (v, cats, i) => cats.reduce((s, c) => s + stock(v, c, i), 0);
+function mesures(v, cats) {
+  const n15 = sommeStock(v, cats, i15), n26 = sommeStock(v, cats, i26);
+  let cr = 0, vi = 0, crT = 0, viT = 0, tot = 0, ch = 0;
+  for (const c of cats) {
+    const s = (D.survie3[v] || {})[c]; if (s) { cr += s.crees; vi += s.vivants; }
+    for (const w of VILLES) { const x = (D.survie3[w] || {})[c]; if (x) { crT += x.crees; viT += x.vivants; } }
+    const p = (D.proprio["2026"][v] || {})[c]; if (p) { tot += p.total; ch += p.chaine + p.franchise; }
+  }
+  return { v, cats, n15, n26, d: n26 / POP[v] * 1000, evo: n15 ? (n26 / n15 - 1) * 100 : NaN,
+    survie: cr >= 20 ? vi / cr * 100 : crT ? viT / crT * 100 : NaN, survieLocale: cr >= 20, chaine: tot ? ch / tot * 100 : NaN };
+}
+/* Position d'une valeur parmi d'autres : 1 = la meilleure, 0 = la moins bonne */
+function rangRel(val, toutes, plusEstMieux) {
+  const ok = toutes.filter(Number.isFinite); if (!Number.isFinite(val) || ok.length < 2) return 0.5;
+  const moins = ok.filter(x => plusEstMieux ? x < val : x > val).length, egaux = ok.filter(x => x === val).length - 1;
+  return (moins + egaux / 2) / (ok.length - 1);
+}
+function noter(liste, refDensite) {
+  const col = k => liste.map(m => m[k]);
+  const r = liste.map(m => m.d / refDensite(m));
+  liste.forEach((m, i) => {
+    m.ratio = r[i];
+    m.s = { place: rangRel(r[i], r, false), dyn: rangRel(m.evo, col("evo"), true), sol: rangRel(m.survie, col("survie"), true), ind: rangRel(m.chaine, col("chaine"), false) };
+    const w = OUTIL.poids, tw = w.place + w.dyn + w.sol + w.ind;
+    m.note = tw ? (w.place * m.s.place + w.dyn * m.s.dyn + w.sol * m.s.sol + w.ind * m.s.ind) / tw * 10 : (m.s.place + m.s.dyn + m.s.sol + m.s.ind) / 4 * 10;
+  });
+  return liste.sort((a, b) => b.note - a.note);
+}
+function raisons(m, contexteEvo) {
+  const sig = x => x >= 0.6 ? "plus" : x <= 0.4 ? "moins" : "neutre";
+  const pl = m.ratio >= 1.1 ? `${f1.format(m.ratio)} fois plus par habitant que la ville médiane` : m.ratio <= 0.9 ? `${f1.format(1 / m.ratio)} fois moins par habitant que la ville médiane` : "à peu près autant par habitant que la ville médiane";
+  return [
+    { c: "place", k: sig(m.s.place), t: `<b>Place</b> : ${pl} (${fr.format(m.n26)} en 2026)` },
+    { c: "dyn", k: sig(m.s.dyn), t: `<b>Dynamisme</b> : ${pct(m.evo)} depuis 2015 ${contexteEvo}` },
+    { c: "sol", k: sig(m.s.sol), t: `<b>Solidité</b> : ${Math.round(m.survie)} % des commerces créés encore ouverts 3 ans après${m.survieLocale ? "" : " (toutes villes : trop peu de créations ici)"}` },
+    { c: "ind", k: sig(m.s.ind), t: `<b>Indépendants</b> : ${Math.round(m.chaine)} % de chaînes ou de réseaux${m.chaine > 40 ? ", les réseaux sont très présents" : sig(m.s.ind) === "plus" ? ", beaucoup de place pour un indépendant" : ""}` },
+  ];
+}
+const LOC = SOC.locaux || {};
+const prixLocal = v => LOC[v] ? `${fr.format(Math.round(LOC[v].m2 / 50) * 50)} €/m²` : null;
+const medLocaux = () => mediane(VILLES.filter(v => LOC[v]).map(v => LOC[v].m2));
+function miniCourbe(v, cats) {
+  const xs = [], W = 96, H = 30;
+  for (let i = i15; i <= i26; i++) xs.push(sommeStock(v, cats, i));
+  const lo = Math.min(...xs), hi = Math.max(...xs), dy = hi - lo || 1;
+  const pts = xs.map((y, k) => [2 + k / (xs.length - 1) * (W - 4), H - 4 - (y - lo) / dy * (H - 8)]);
+  const coul = xs[xs.length - 1] >= xs[0] ? "var(--hausse)" : "var(--baisse)";
+  const d = pts.map((p, k) => (k ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const [xe, ye] = pts[pts.length - 1];
+  return `<svg class="res-courbe" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Nombre de commerces de 2015 à 2026 : de ${fr.format(xs[0])} à ${fr.format(xs[xs.length - 1])}"><title>De ${fr.format(xs[0])} commerces en 2015 à ${fr.format(xs[xs.length - 1])} en 2026</title><path d="${d}" fill="none" stroke="${coul}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[0][0].toFixed(1)}" cy="${pts[0][1].toFixed(1)}" r="1.8" fill="var(--muted)"/><circle cx="${xe.toFixed(1)}" cy="${ye.toFixed(1)}" r="2.6" fill="${coul}"/></svg>`;
+}
+const MO = { c: () => document.getElementById("mode-c"), v: () => document.getElementById("mode-v"), d: () => document.getElementById("mode-d"), r: () => document.getElementById("mode-r") };
+function initOutil() {
+  const sel = document.getElementById("o-choix"), sel2 = document.getElementById("o-choix2");
+  const commerces = el => {
+    for (const f of FAMILLES.filter(f => f !== "Hors boutique")) {
+      const og = document.createElement("optgroup"); og.label = FAM_COURT[f] || f;
+      og.append(new Option(CIB["fam:" + f].label, "fam:" + f));
+      for (const c of CIBLES.filter(x => x.fam === f && !x.id.startsWith("fam:"))) og.append(new Option(c.label, c.id));
+      el.append(og);
+    }
+  };
+  const villes = el => { for (const v of [...VILLES].sort((a, b) => NOM[a].localeCompare(NOM[b], "fr"))) el.append(new Option(NOM[v], v)); };
+  const remplir = () => {
+    sel.replaceChildren();
+    if (OUTIL.mode === "v") villes(sel);
+    else if (OUTIL.mode === "r") {
+      sel.append(new Option("Peu importe, tous les commerces", "tout"));
+      for (const f of FAMILLES.filter(f => f !== "Hors boutique")) sel.append(new Option(FAM_COURT[f] || f, "fam:" + f));
+    } else commerces(sel);
+    sel.value = OUTIL.choix[OUTIL.mode];
+    document.getElementById("o-label").textContent = OUTIL.mode === "v" ? "Quelle ville ?" : OUTIL.mode === "r" ? "Quel type de commerce ?" : "Quel commerce ?";
+    document.getElementById("o-c2").hidden = OUTIL.mode !== "d";
+  };
+  villes(sel2); sel2.value = OUTIL.choix.dv;
+  sel2.addEventListener("change", () => { OUTIL.choix.dv = sel2.value; OUTIL.zone = null; dessinerOutil(); });
+  for (const m of ["c", "v", "d", "r"]) MO[m]().addEventListener("click", () => {
+    OUTIL.mode = m; OUTIL.tout = false; OUTIL.zone = null;
+    for (const k of ["c", "v", "d", "r"]) MO[k]().setAttribute("aria-pressed", k === m);
+    remplir(); dessinerOutil();
+  });
+  sel.addEventListener("change", () => { OUTIL.choix[OUTIL.mode] = sel.value; OUTIL.tout = false; OUTIL.zone = null; dessinerOutil(); });
+  document.getElementById("o-plus").addEventListener("click", () => { OUTIL.tout = !OUTIL.tout; dessinerOutil(false); });
+  document.getElementById("o-res").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    OUTIL.zone = { v: b.dataset.v, cible: b.dataset.c }; dessinerZones();
+    document.getElementById("o-zones").scrollIntoView({ behavior: mouvement ? "smooth" : "auto" });
+  });
+  const MOTS = ["ne compte pas", "compte un peu", "compte", "compte beaucoup"];
+  const curseurs = [...document.querySelectorAll("#o-poids input[type=range]")];
+  const majPoids = (redessiner = true) => {
+    for (const c of curseurs) { OUTIL.poids[c.dataset.k] = +c.value; c.nextElementSibling.textContent = MOTS[+c.value]; }
+    const vals = curseurs.map(c => +c.value);
+    document.getElementById("poids-etat").textContent = vals.every(x => x === vals[0]) ? (vals[0] ? "tous les critères comptent autant" : "aucun critère choisi : tous comptent autant") : "réglage personnalisé";
+    if (redessiner) { OUTIL.tout = false; dessinerOutil(); }
+  };
+  curseurs.forEach(c => c.addEventListener("input", () => majPoids()));
+  document.getElementById("poids-raz").addEventListener("click", () => { curseurs.forEach(c => { c.value = 2; }); majPoids(); });
+  majPoids(false);
+  remplir();
+}
+function dessinerOutil(zones = true) {
+  const ol = document.getElementById("o-res"), intro = document.getElementById("o-intro");
+  let res;
+  if (OUTIL.mode === "c") {
+    const cible = CIB[OUTIL.choix.c];
+    const tous = VILLES.map(v => mesures(v, cible.cats));
+    const medD = mediane(tous.map(m => m.d)), medE = mediane(tous.map(m => m.evo));
+    const ok = tous.filter(m => m.n15 >= 5 && m.n26 >= 5);
+    res = noter(ok, () => medD).map(m => ({ ...m, titre: NOM[m.v], cible: cible.id, ctx: `(médiane des villes : ${pct(medE)})` }));
+    intro.innerHTML = `Les villes les plus favorables pour ${cible.id.startsWith("fam:") ? "la famille" : "un commerce de type"} « <b>${cible.court}</b> »` +
+      (ok.length < tous.length ? ` (${tous.length - ok.length} ${tous.length - ok.length > 1 ? "villes écartées" : "ville écartée"} : trop peu de commerces pour juger).` : ".");
+  } else if (OUTIL.mode === "r") {
+    const fam = OUTIL.choix.r, cats = LIBRES.filter(c => fam === "tout" || "fam:" + CAT[c].famille === fam);
+    res = [];
+    for (const c of cats) {
+      const tous = VILLES.map(w => mesures(w, [c]));
+      const medD = mediane(tous.map(m => m.d)), medE = mediane(tous.map(m => m.evo));
+      const classe = noter(tous.filter(m => m.n15 >= 10 && m.n26 >= 5), () => medD);
+      if (classe.length >= 3) res.push({ ...classe[0], titre: `${court(c)} ${aV(classe[0].v)}`, cible: c, ctx: `(médiane des villes : ${pct(medE)})` });
+    }
+    res.sort((a, b) => b.note - a.note);
+    intro.innerHTML = `Pour chaque commerce${fam === "tout" ? "" : ` de la famille « ${(FAM_COURT[fam.slice(4)] || fam.slice(4)).toLowerCase()} »`}, la ville où il est le mieux noté, de la meilleure combinaison à la moins bonne (${res.length} commerces comparés, ceux qui comptent au moins 10 établissements en 2015 dans 3 villes ou plus).`;
+  } else if (OUTIL.mode === "d") {
+    const cible = CIB[OUTIL.choix.d], v = OUTIL.choix.dv;
+    const tous = VILLES.map(w => mesures(w, cible.cats));
+    const medD = mediane(tous.map(m => m.d)), medE = mediane(tous.map(m => m.evo));
+    const classe = noter(tous.filter(m => m.n15 >= 5 && m.n26 >= 5), () => medD), k = classe.findIndex(m => m.v === v);
+    const quoi = cible.id.startsWith("fam:") ? `la famille « ${cible.court} »` : `« ${cible.court} »`;
+    if (k < 0) {
+      res = [];
+      intro.innerHTML = `${cap(aV(v))}, il y a trop peu de commerces ${quoi} (moins de 5 en 2015 ou en 2026) pour donner une note. Essayez la famille entière, ou regardez directement les rues où s'installer, plus bas.`;
+    } else {
+      const m = classe[k];
+      res = [{ ...m, titre: `${cap(cible.court)} ${aV(v)}`, cible: cible.id, ctx: `(médiane des villes : ${pct(medE)})` }];
+      const [cls, mot] = m.note >= 6.5 ? ["b", "Plutôt une bonne idée"] : m.note >= 4.5 ? ["n", "À creuser"] : ["p", "Prudence"];
+      let dansVille = "";
+      if (!cible.id.startsWith("fam:")) {
+        const cats = noter(LIBRES.map(c => ({ ...mesures(v, [c]), c, med: mediane(autres(v).map(w => mille(w, c, i26))) })).filter(x => x.n15 >= 10 && x.n26 >= 5 && x.med > 0), x => x.med);
+        const r = cats.findIndex(x => x.c === cible.id);
+        if (r >= 0) dansVille = ` Parmi les ${cats.length} commerces classés ${aV(v)}, il arrive ${rangTxt(r + 1)}.`;
+      }
+      intro.innerHTML = `<span class="verdict-o v-${cls}">${mot}</span> Pour ${quoi}, ${NOM[v]} arrive <b>${rangTxt(k + 1)} sur ${classe.length} villes</b>, avec une note de ${f1.format(m.note)}/10.${dansVille} Le détail est ci-dessous, puis les rues où s'installer.`;
+    }
+    OUTIL.zone = { v, cible: cible.id };
+  } else {
+    const v = OUTIL.choix.v, evV = IND[v].evo;
+    const tous = LIBRES.map(c => ({ ...mesures(v, [c]), c, med: mediane(autres(v).map(w => mille(w, c, i26))) })).filter(m => m.n15 >= 10 && m.n26 >= 5 && m.med > 0);
+    res = noter(tous, m => m.med).map(m => ({ ...m, titre: CAT[m.c].label, cible: m.c, ctx: `(ensemble des commerces de la ville : ${pct(evV)})` }));
+    intro.innerHTML = `Les commerces qui ont le plus de place ${aV(v)}, comparés aux autres villes. Seuls les commerces avec au moins 10 établissements en 2015 sont classés.` +
+      (prixLocal(v) ? ` Pour information, un local commercial s'y vend environ <b>${prixLocal(v)}</b> (médiane des villes : ${fr.format(Math.round(medLocaux() / 50) * 50)} €/m²).` : "");
+  }
+  const aff = OUTIL.tout ? res : res.slice(0, 5);
+  ol.innerHTML = aff.map((m, i) => `<li class="res">
+    <div class="res-tete">${OUTIL.mode === "d" ? "" : `<span class="res-rang">${i + 1}</span>`}<span class="res-nom">${m.titre}</span><span class="res-mini">${miniCourbe(m.v, m.cats)}<small>2015 → 2026</small></span>
+      <span class="res-note" aria-label="note ${f1.format(m.note)} sur 10"><b>${f1.format(m.note)}</b>/10</span></div>
+    <div class="res-barre"><span style="width:${m.note * 10}%"></span></div>
+    <ul class="res-raisons">${raisons(m, m.ctx).map(r => OUTIL.poids[r.c] ? `<li class="${r.k}">${r.t}</li>` : `<li class="neutre off">${r.t} <i>(ne compte pas)</i></li>`).join("")}</ul>
+    ${OUTIL.mode !== "v" ? `<p class="res-local">${prixLocal(m.v) ? `Local commercial à l'achat : environ <b>${prixLocal(m.v)}</b> (villes : ${fr.format(Math.round(medLocaux() / 50) * 50)} €/m² en médiane)` : "Local commercial à l'achat : prix non disponible (Alsace-Moselle)"}. <span>Indicatif, hors note.</span></p>` : ""}
+    <button type="button" class="res-zones" data-v="${m.v}" data-c="${m.cible}">Voir où s'installer ${aV(m.v)} →</button>
+  </li>`).join("") || `<li class="res">Aucun résultat : trop peu de commerces de ce type pour juger.</li>`;
+  const b = document.getElementById("o-plus");
+  b.hidden = res.length <= 5; b.textContent = OUTIL.tout ? "Voir moins" : `Voir le classement complet (${res.length})`; b.setAttribute("aria-expanded", OUTIL.tout);
+  if (OUTIL.mode === "d") dessinerZones();
+  else if (zones || !OUTIL.zone) { OUTIL.zone = res.length ? { v: res[0].v, cible: res[0].cible } : null; dessinerZones(); }
+}
+/* Fond de plan IGN (grands axes et limite communale), chargé à la demande, un petit fichier par ville */
+const PLANS_CHARGES = {};
+function chargerPlan(v) {
+  if (!PLANS_CHARGES[v]) PLANS_CHARGES[v] = new Promise(ok => {
+    const sc = document.createElement("script"); sc.src = `data/plans/${v}.js`;
+    sc.onload = () => ok((window.PLANS || {})[v] || null); sc.onerror = () => ok(null);
+    document.head.append(sc);
+  });
+  return PLANS_CHARGES[v];
+}
+function dessinerMiniCarte(plan, zv, concL, choix, cb) {
+  const carte = document.getElementById("z-carte"), leg = document.getElementById("z-legende"), t = theme(), pas = ZN.pas;
+  /* Tout est exprimé en mètres Lambert 93, pour que plan et carreaux se superposent exactement */
+  const cx = i => zv.o[0] + (i + 0.5) * pas, cy = j => zv.o[1] + (j + 0.5) * pas;
+  const pts = [];
+  if (plan) for (const r of plan.contour) for (let k = 0; k < r.length; k += 2) pts.push([plan.o[0] + r[k] * plan.unite, plan.o[1] + r[k + 1] * plan.unite]);
+  else for (const [i, j] of zv.tous) pts.push([cx(i), cy(j)]);
+  const x0 = Math.min(...pts.map(p => p[0])) - 150, x1 = Math.max(...pts.map(p => p[0])) + 150, y0 = Math.min(...pts.map(p => p[1])) - 150, y1 = Math.max(...pts.map(p => p[1])) + 150;
+  const W = 420, k = W / Math.max(x1 - x0, y1 - y0), Wp = (x1 - x0) * k, Hp = (y1 - y0) * k;
+  const X = x => ((x - x0) * k).toFixed(1), Y = y => ((y1 - y) * k).toFixed(1), c = Math.max(2, pas * k);
+  let svg = `<svg viewBox="0 0 ${Wp.toFixed(0)} ${Hp.toFixed(0)}" role="img" aria-label="Petite carte : grands axes de la ville et zones conseillées">`;
+  if (plan) {
+    svg += plan.contour.map(r => { let d = ""; for (let q = 0; q < r.length; q += 2) d += (q ? "L" : "M") + X(plan.o[0] + r[q] * plan.unite) + " " + Y(plan.o[1] + r[q + 1] * plan.unite); return `<path d="${d}Z" fill="${t.bg}" stroke="${t.muted}" stroke-width="1" stroke-dasharray="3 2"/>`; }).join("");
+  }
+  const nmax = Math.max(...zv.tous.map(x => x[2]));
+  svg += zv.tous.map(([i, j, n]) => `<rect x="${X(cx(i) - pas / 2)}" y="${Y(cy(j) + pas / 2)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" fill="${t.f_marchand}" fill-opacity="${(0.08 + 0.35 * Math.sqrt(n / nmax)).toFixed(2)}"/>`).join("");
+  if (plan) {
+    const ep = { 1: 2.2, 2: 1.4, 3: 0.7 }, co = { 1: t.fg, 2: t.muted, 3: t.muted };
+    for (const imp of [3, 2, 1]) svg += `<g fill="none" stroke="${co[imp]}" stroke-width="${ep[imp]}" stroke-opacity="${imp === 3 ? 0.45 : 0.75}" stroke-linecap="round" stroke-linejoin="round">` +
+      plan.routes.filter(r => r[0] === imp).map(r => { let d = ""; for (let q = 1; q < r.length; q += 2) d += (q > 1 ? "L" : "M") + X(plan.o[0] + r[q] * plan.unite) + " " + Y(plan.o[1] + r[q + 1] * plan.unite); return `<path d="${d}"/>`; }).join("") + "</g>";
+  }
+  svg += concL.map(q => `<circle cx="${X(cx(q.i))}" cy="${Y(cy(q.j))}" r="${Math.max(2.2, c * 0.3).toFixed(1)}" fill="${t.baisse}" stroke="${t.surface}" stroke-width="0.8"><title>${q.n} ${q.n > 1 ? "commerces" : "commerce"} de ce type dans ce carré</title></circle>`).join("");
+  const centre = [...zv.poles].sort((a, b) => b[2] - a[2])[0];
+  if (centre) svg += `<text x="${X(cx(centre[0]))}" y="${Y(cy(centre[1]))}" dy="-${(c * 0.9 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${t.fg}" stroke="${t.surface}" stroke-width="3" paint-order="stroke" font-family="${t.font}">${centre[3].replace(/ \(\d+\)$/, "")}</text>`;
+  const m = Math.max(9, c * 1.6);
+  svg += choix.map((p, n) => `<g><rect x="${(+X(cx(p.i)) - m / 2).toFixed(1)}" y="${(+Y(cy(p.j)) - m / 2).toFixed(1)}" width="${m.toFixed(1)}" height="${m.toFixed(1)}" rx="3" fill="${t.hausse}" stroke="${t.surface}" stroke-width="1.5"/><text x="${X(cx(p.i))}" y="${Y(cy(p.j))}" dy="0.36em" text-anchor="middle" font-size="${(m * 0.7).toFixed(1)}" font-weight="800" fill="${t.surface}" font-family="${t.font}">${n + 1}</text><title>${n + 1}. ${p.nom}</title></g>`).join("");
+  carte.innerHTML = svg + "</svg>";
+  leg.innerHTML = `<span><i style="background:${t.hausse}"></i>zone conseillée</span><span><i class="rond" style="background:${t.baisse};border-color:${t.baisse}"></i>commerce de ce type déjà présent</span><span><i style="background:${t.f_marchand};opacity:.5"></i>secteurs commerçants</span>` + (plan ? `<span><i style="background:${t.fg};height:3px;vertical-align:.15rem"></i>grands axes</span><span>Nord en haut · plan IGN</span>` : "");
+}
+const revQuartier = r => {
+  if (r == null) return "";
+  const k = r >= 115 ? "a" : r <= 85 ? "m" : "n", e = r - 100;
+  return `<br><span class="z-rev z-rev-${k}">${k === "a" ? "Quartier plutôt aisé" : k === "m" ? "Quartier plutôt modeste" : "Quartier aux revenus moyens"}</span> <span class="z-det">${Math.abs(e) < 3 ? "revenu des habitants proche de celui de la ville" : `revenu des habitants ${e > 0 ? "+" : "−"}${Math.abs(e)} % par rapport à la ville`}</span>`;
+};
+function dessinerZones() {
+  const titre = document.getElementById("z-titre"), intro = document.getElementById("z-intro"), liste = document.getElementById("z-liste"),
+    carte = document.getElementById("z-carte"), leg = document.getElementById("z-legende"), note = document.getElementById("z-note");
+  if (!OUTIL.zone) { titre.textContent = ""; intro.textContent = ""; liste.innerHTML = ""; carte.innerHTML = ""; leg.textContent = ""; note.textContent = ""; return; }
+  const { v, cible } = OUTIL.zone, cb = CIB[cible] || { cats: [cible], court: court(cible).toLowerCase() }, zv = ZN.villes[v];
+  titre.textContent = `Où s'installer ${aV(v)} ? (${cb.court})`;
+  if (!zv) { intro.textContent = "Les zones ne sont pas encore disponibles pour cette ville."; liste.innerHTML = ""; carte.innerHTML = ""; leg.textContent = ""; note.textContent = ""; return; }
+  const pas = ZN.pas, conc = new Map();
+  for (const c of cb.cats) for (const [i, j, n] of (zv.cat[c] || [])) conc.set(i + "," + j, (conc.get(i + "," + j) || 0) + n);
+  const concL = [...conc].map(([k, n]) => { const [i, j] = k.split(",").map(Number); return { i, j, n }; });
+  const proches = p => concL.filter(q => Math.hypot(q.i - p[0], q.j - p[1]) * pas < RAYON_Z).reduce((s, q) => s + q.n, 0);
+  const vus = new Set(), poles = [...zv.poles].map(p => ({ i: p[0], j: p[1], n: p[2], nom: p[3], rev: p[4], conc: proches(p) }))
+    .sort((a, b) => (a.conc > 0) - (b.conc > 0) || a.conc - b.conc || b.n - a.n)
+    .filter(p => { if (vus.has(p.nom)) return false; vus.add(p.nom); return true; });
+  const libres = poles.filter(p => p.conc === 0), choix = (libres.length ? libres : poles).slice(0, 5);
+  intro.innerHTML = libres.length
+    ? `Les rues commerçantes (au moins ${ZN.seuil_pole} vitrines dans un carré de 200 m) où il n'y a <b>aucun commerce de ce type à moins de ${RAYON_Z} m</b>, classées selon le nombre de vitrines autour, donc le passage. ${libres.length > 5 ? `${libres.length} rues commerçantes sont dans ce cas ; voici les 5 plus fréquentées.` : ""}`
+    : `Toutes les rues commerçantes ont déjà au moins un commerce de ce type à moins de ${RAYON_Z} m. Voici celles où il y en a le moins.`;
+  liste.innerHTML = choix.map((p, k) => `<li><span class="z-num">${k + 1}</span><span><b>${cap(autourDe(p.nom))}</b><br><span class="z-det">${fr.format(p.n)} vitrines dans le carré · ${p.conc ? `${p.conc} ${p.conc > 1 ? "commerces" : "commerce"} de ce type à moins de ${RAYON_Z} m` : `aucun commerce de ce type à moins de ${RAYON_Z} m`}</span>${revQuartier(p.rev)}</span></li>`).join("");
+  carte.innerHTML = '<p class="z-charge">Chargement du plan…</p>'; leg.innerHTML = "";
+  const jeton = (dessinerZones.jeton = (dessinerZones.jeton || 0) + 1);
+  chargerPlan(v).then(plan => { if (jeton === dessinerZones.jeton) dessinerMiniCarte(plan, zv, concL, choix, cb); });
+  note.innerHTML = "Une zone conseillée est une piste, pas une garantie : il faut vérifier sur place les locaux disponibles, les loyers et le passage. Les distances sont approchées (carrés de 200 m), et seuls les commerces de la ville elle-même sont pris en compte, pas ceux des communes voisines. Le revenu des habitants est celui du quartier INSEE (IRIS) où se trouve la rue, en 2021 ; il manque quand l'INSEE ne le publie pas, dans les quartiers trop peu habités.";
+}
+
+/* Blocs « toutes les catégories » : l'essentiel d'abord, le reste à un clic */
+const PAR_GROUPE = 4, PLUS = { tend: false, cartes: false, dico: false, mat: false };
+function majBouton(id, ouvert, total, montres, masquer = false) {
+  const b = document.getElementById(id);
+  b.hidden = masquer || (!ouvert && montres >= total);
+  b.textContent = ouvert ? "Voir moins" : `Voir les ${total} catégories (+${total - montres})`;
+  b.setAttribute("aria-expanded", ouvert);
+}
+for (const [id, cle, f] of [["tend-plus", "tend", () => grapheTendances(theme())], ["p-plus", "cartes", () => dessinerPanneau(false)],
+                            ["dico-plus", "dico", () => dessinerDico()], ["mat-plus", "mat", () => grapheMatrice(theme())]]) {
+  document.getElementById(id).addEventListener("click", () => { PLUS[cle] = !PLUS[cle]; f(); });
+}
+const NAFB = document.getElementById("naf-btn");
+NAFB.addEventListener("click", () => {
+  const ouvert = NAFB.getAttribute("aria-pressed") !== "true";
+  NAFB.setAttribute("aria-pressed", ouvert); NAFB.textContent = ouvert ? "Masquer les codes NAF" : "Afficher les codes NAF";
+  document.getElementById("dico-t").classList.toggle("sans-naf", !ouvert);
+});
+
+/* Changement de ville : tout ce qui dépend de la ville choisie est recalculé */
+document.getElementById("m-details").addEventListener("toggle", e => { if (e.target.open) grapheMatriceNuage(theme()); });
+const VS = document.getElementById("v-sel");
+for (const v of [...VILLES].sort((a, b) => NOM[a].localeCompare(NOM[b], "fr"))) VS.append(new Option(NOM[v], v));
+VS.value = VSEL;
+function majVille(redessiner = true) {
+  document.querySelectorAll(".v-nom").forEach(e => { e.textContent = NOM[VSEL]; });
+  document.querySelectorAll(".n-villes").forEach(e => { e.textContent = NV; });
+  document.querySelectorAll(".n-autres").forEach(e => { e.textContent = NA; });
+  kpisVille(); jumellesVille(); dessinerFaits(); calculerDico(); dessinerDico(); dessinerPanneau(false);
+  if (redessiner) graphes();
+}
+VS.addEventListener("change", () => { VSEL = VS.value; memo.set("vitrines-ville", VSEL); majVille(); });
+
+/* Accueil : la liste des villes étudiées, chacune mène à son portrait */
+document.getElementById("acc-villes").replaceChildren(...[...VILLES].sort((a, b) => POP[b] - POP[a]).map(v => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip";
+  b.innerHTML = `${NOM[v]}<small>${fr.format(Math.round(POP[v] / 1000) * 1000)} hab.</small>`;
+  b.addEventListener("click", () => { if (VSEL !== v) { VS.value = v; VS.dispatchEvent(new Event("change")); } aller("v-portrait"); });
+  return b;
+}));
+
+const ENTETE = document.querySelector("header.entete");
+const majHauteur = () => document.documentElement.style.setProperty("--h-entete", ENTETE.offsetHeight + "px");
+new ResizeObserver(majHauteur).observe(ENTETE); majHauteur();
+
+/* Onglets : un seul visible à la fois, choisi par l'ancre de l'adresse (#villes, #reco…) */
+const ONGLETS = [...document.querySelectorAll(".onglet")], NAV_O = document.querySelector("nav.onglets"), LIENS_O = [...NAV_O.querySelectorAll("a")];
+let ongletActif = null;
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const el = h ? document.getElementById(h) : null;
+  const o = el ? (el.classList.contains("onglet") ? el : el.closest(".onglet")) : null;
+  const id = o ? o.id : "accueil", change = id !== ongletActif;
+  ONGLETS.forEach(x => { x.hidden = x.id !== id; });
+  LIENS_O.forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  ongletActif = id;
+  if (change) graphes();
+  if (o && el !== o) el.scrollIntoView(); else if (change) scrollTo(0, 0);
+  const lien = LIENS_O.find(a => a.getAttribute("href") === "#" + id);
+  if (lien) NAV_O.scrollTo({ left: lien.offsetLeft - 24 });
+}
+function aller(id) { if (location.hash === "#" + id) route(); else location.hash = id; }
+addEventListener("hashchange", route);
+
+function graphes() {
+  const t = theme();
+  grapheHistoire(t); grapheClassement(t); grapheTendances(t); grapheRFL(t); grapheRichesse(t); grapheImmo(t);
+  grapheEcarts(t); grapheLoupe(t); grapheChaine(t); grapheSurvie(t); grapheBilan(t);
+  grapheChaines(t); grapheRotation(t); grapheHistoireVille(t); grapheMatrice(t); dessinerOutil(false); dessinerZones();
+}
+dessinerKpis(); tableauVilles(); jumellesTags(); initOutil(); majVille(false);
+route();
+let attente, largeurPrec = innerWidth;
+addEventListener("resize", () => { if (innerWidth === largeurPrec) return; largeurPrec = innerWidth; clearTimeout(attente); attente = setTimeout(graphes, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", graphes);
+new MutationObserver(graphes).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+
+</body></html>

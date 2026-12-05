@@ -1,0 +1,41 @@
+VITRINES DES GRANDES VILLES : préparer les données des 22 villes
+=================================================================
+
+Ce dossier contient un programme qui télécharge la base SIRENE la plus récente
+(data.gouv.fr, environ 3 Go) et calcule tous les fichiers de données du site
+pour les 22 villes-centres des métropoles françaises.
+
+Ce qu'il faut : un ordinateur connecté à Internet, avec Python 3 (python.org),
+environ 6 Go d'espace libre, et 5 à 15 minutes selon la connexion.
+
+1. Décompressez ce dossier (par exemple sur le Bureau).
+
+2. Ouvrez un terminal dans ce dossier :
+   - Windows : ouvrez le dossier, cliquez dans la barre d'adresse, tapez  cmd  puis Entrée.
+   - Mac : clic droit sur le dossier > « Nouveau terminal au dossier ».
+
+3. Tapez ces deux commandes (Entrée après chacune) :
+      pip install duckdb
+      python preparer_donnees.py
+   (sur Mac, remplacez  pip  par  pip3  et  python  par  python3  si besoin)
+
+4. À la fin, le programme affiche le nombre de commerces de chaque ville
+   et crée le dossier  sortie/data  avec 7 fichiers :
+      commerces.js, extra.js, zones.js, carreaux_clermont.js, social.js, rfl.js, filosofi_hist.js
+
+5. Envoyez ces 7 fichiers à Claude dans la conversation : il les met en ligne
+   et met à jour les textes du site.
+
+Si le programme écrit « data.gouv.fr inaccessible », il utilise une copie plus
+ancienne (mai 2026) : dans ce cas, prévenez Claude, car les chiffres seraient
+moins récents.
+
+Si vous avez déjà les fichiers SIRENE au format parquet (StockEtablissement et
+StockUniteLegale), vous pouvez éviter le téléchargement :
+      python preparer_donnees.py --etab chemin/StockEtablissement.parquet --ul chemin/StockUniteLegale.parquet
+
+Contenu :
+  preparer_donnees.py   le programme (SIRENE : commerces, chaînes, survie, zones commerçantes de chaque ville)
+  donnees_fixes/        revenus (RFL 2001-2011, Filosofi 2012-2021), populations (INSEE)
+                        prix de l'immobilier et des locaux commerciaux (DVF 2021-2025)
+                        et revenu des quartiers (IRIS, Filosofi 2021), déjà calculés pour les 22 villes
