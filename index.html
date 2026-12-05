@@ -4,11 +4,11 @@
 <meta name="description" content="Comment évoluent les commerces des grandes villes françaises, et où ouvrir le sien : une étude de marché sur données publiques (SIRENE de l'INSEE, 2000-2026).">
 <style>
 /* Polices hébergées avec la page (aucun appel à Google Fonts) */
-@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
-@font-face { font-family: "Literata"; src: url(fonts/literata-latin-opsz-normal.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(literata-latin-opsz-normal.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 </style>
 <style>
 /* Une rue commerçante : bandeau rayé en haut, couleur par famille de commerces, Clermont en bleu. */
@@ -794,14 +794,14 @@ ol.z-liste li { margin: 0; display: flex; gap: 0.7rem; align-items: flex-start; 
 
 <footer style="margin-inline:auto;max-width:72rem">Smart Data Marketing · M2 MAE · IAE Clermont Auvergne · 2026-2027</footer>
 
-<script src="data/commerces.js"></script>
-<script src="data/zones.js"></script>
-<script src="data/extra.js"></script>
-<script src="data/social.js"></script>
-<script src="data/rfl.js"></script>
-<script src="data/filosofi_hist.js"></script>
-<script src="lib/d3-7.9.0.min.js"></script>
-<script src="lib/plot-0.6.16.umd.min.js"></script>
+<script src="commerces.js"></script>
+<script src="zones.js"></script>
+<script src="extra.js"></script>
+<script src="social.js"></script>
+<script src="rfl.js"></script>
+<script src="filosofi_hist.js"></script>
+<script src="d3-7.9.0.min.js"></script>
+<script src="plot-0.6.16.umd.min.js"></script>
 <script>
 /* ===================== Données et outils communs ===================== */
 const D = window.DATA, A = D.meta.annees, CLF = "63113";
@@ -1871,7 +1871,7 @@ function dessinerOutil(zones = true) {
 const PLANS_CHARGES = {};
 function chargerPlan(v) {
   if (!PLANS_CHARGES[v]) PLANS_CHARGES[v] = new Promise(ok => {
-    const sc = document.createElement("script"); sc.src = `data/plans/${v}.js`;
+    const sc = document.createElement("script"); sc.src = `${v}.js`;
     sc.onload = () => ok((window.PLANS || {})[v] || null); sc.onerror = () => ok(null);
     document.head.append(sc);
   });
